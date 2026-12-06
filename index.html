@@ -5252,17 +5252,19 @@ for(j=0;j<c.length;j++)c[j].classList.toggle("on",j===0);
 $("bcn").textContent="Finding stations near you...";$("bls").innerHTML='<div class="empty">Finding stations near you...</div>';
 loc(function(){if(UL.real){live(o,function(v){if(fsel!==o)return;if(v&&v.length){BE=v;src="live"}else dem(o);brands();rn();$("bls").scrollTop=0})}else{dem(o);brands();rn();$("bls").scrollTop=0}})}
 var nav0='<svg viewBox="0 0 24 24"><path d="M12 2.5l9.5 9.5-9.5 9.5L2.5 12z"/><path d="M9 14.5v-3a1.5 1.5 0 0 1 1.5-1.5H15M13 8l2 2-2 2"/></svg>',emt=0,EMI='<path d="M12 3l10 18H2z"/><path d="M12 10v5M12 18h.01"/>',PHI='<svg viewBox="0 0 24 24"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/></svg>';
-function re(){emt=0;$("bh2").classList.add("fz","fs","fe");$("bp2").classList.add("fp");$("btg").classList.add("fo");$("bt2").textContent="Emergency";$("bh2").classList.add("ic");$("bbk").innerHTML='<svg viewBox="0 0 24 24"><path d="M12 3l9 15.5H3z"/><path d="M12 8.5v4.5M12 15.8h.01"/></svg>';$("bbk").setAttribute("style","--c:#dc2626;--cb:rgba(220,38,38,.12)");$("bcn").textContent="Tap a service to call for help";$("bls").classList.add("em");rm()}
-function rm(){var o="",j,x,tr,d;
-o+='<a class="emsos emfull" href="tel:112" aria-label="Call 112 emergency"><span class="emsb"><i></i>SOS</span><span class="emst"><b>Emergency 112</b><small>Police, Fire and Ambulance</small></span><span class="emsc">'+PHI+'</span></a><div class="emsec emfull">Quick dial</div>';
-for(j=0;j<cfg.h.length;j++){x=cfg.h[j];o+='<a class="emg" '+(x.t?'href="tel:'+esc(x.t)+'"':'target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(x.q)+'"')+' aria-label="'+(x.t?"Call ":"Find ")+esc(x.n)+(x.t&&x.l?" "+esc(x.l):"")+'" style="--c:'+x.c+';--cb:'+rg(x.c,.12)+';--cl:'+rg(x.c,.28)+'"><span class="emgi">'+SV(x.ic)+'</span><b>'+esc(x.n)+'</b></a>'}
-o+='<div class="emsec emfull">Safety tips</div><div class="emsl emfull"><div class="emtr" id="emtr">';
-for(j=0;j<cfg.tp.length+2;j++){x=cfg.tp[j%cfg.tp.length];o+='<div class="emtc"'+(j>=cfg.tp.length?' aria-hidden="true"':'')+' style="--c:'+x.c+';--cb:'+rg(x.c,.12)+';--cl:'+rg(x.c,.3)+'"><div class="emh"><span class="fxi">'+SV(x.ic)+'</span><b>'+esc(x.n)+'</b></div><ul>'+x.p.map(function(t){return"<li>"+esc(t)+"</li>"}).join("")+'</ul></div>'}
-o+='</div><div class="emdt" id="emdt">';for(j=0;j<cfg.tp.length;j++)o+='<button type="button" data-i="'+j+'" aria-label="Safety tip '+(j+1)+'"></button>';o+='</div></div>';
-$("bls").innerHTML=o;$("bls").scrollTop=0;emi=0;tr=$("emtr");d=$("emdt");
-tr.addEventListener("scroll",emdr,{passive:true});tr.addEventListener("pointerdown",emst);tr.addEventListener("touchstart",emst,{passive:true});tr.addEventListener("mouseenter",emst);tr.addEventListener("pointerup",emat);tr.addEventListener("touchend",emat,{passive:true});tr.addEventListener("mouseleave",emat);
-d.onclick=function(e){var b=e.target.closest("button");if(b){emgo(+b.getAttribute("data-i"));emat()}};
-emdots();emat()}
+function re(){var tb=$("emtp");if(!tb){tb=document.createElement("button");tb.type="button";tb.className="tb";tb.id="emtp";tb.setAttribute("aria-label","Safety tips");tb.setAttribute("aria-pressed","false");tb.innerHTML='<svg viewBox="0 0 24 24"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.500 10.900c.6.5 1 1.200 1 2.100h5c0-.9.4-1.600 1-2.100A6 6 0 0 0 12 3z"/></svg>';$("btg").insertBefore(tb,$("bxc"));tb.onclick=emTips}tb.hidden=false;emt=0;$("bh2").classList.add("fz","fs","fe");$("bp2").classList.add("fp");$("btg").classList.add("fo");$("bt2").textContent="Emergency";$("bh2").classList.add("ic");$("bbk").innerHTML='<svg viewBox="0 0 24 24"><path d="M12 3l9 15.5H3z"/><path d="M12 8.5v4.5M12 15.8h.01"/></svg>';$("bbk").setAttribute("style","--c:#dc2626;--cb:rgba(220,38,38,.12)");$("bcn").textContent="24x7 helplines across Kerala";$("bls").classList.add("em");rm()}
+function rm(){var GR=[["med","Medical",["Ambulance","Hospital","Pharmacy","Blood Donors","Health Helpline"]],["pol","Police & Fire",["Police","Fire","Tourist Police","State Control"]],["wom","Women & Children",["Women Helpline","Mitra Women","Pink Police","Child Helpline"]],["road","Road & Coast",["Road Accident","Highway Police","Highway Alert","Coastal Police"]],["nat","Nature & Relief",["Forest Helpline","Disaster Mgmt"]],["tou","Tourist Help",["Tourism Helpline"]]],
+H=cfg.h,by={},used={},o="",j,k,x,g="all",top=["Ambulance","Police","Fire"],groups=[],items,SRI='<svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg>';
+for(j=0;j<H.length;j++)by[H[j].n]=H[j];
+function row(x){var call=!!x.t;return'<a class="rdz-r rdz-t" '+(call?'href="tel:'+esc(x.t)+'"':'target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(x.q)+'"')+' data-s="'+esc((x.n+" "+x.d+" "+x.l+" "+x.t).toLowerCase())+'" aria-label="'+(call?"Call ":"Find ")+esc(x.n)+(call&&x.l?" "+esc(x.l):"")+'" style="--c:'+x.c+';--cb:'+rg(x.c,.3)+';--cl:'+rg(x.c,.6)+'"><span class="rdz-ri">'+SV(x.ic)+'</span><b>'+esc(x.n)+'</b></a>'}
+groups=[["all","",H]];
+o+='<div class="rdz emfull">';
+for(j=0;j<groups.length;j++){o+='<section class="rdz-s" data-g="'+groups[j][0]+'"><div class="rdz-l rdz-g">';for(k=0;k<groups[j][2].length;k++)o+=row(groups[j][2][k]);o+='</div></section>'}
+o+='<section class="rdz-s rdz-tp" id="rdzt" hidden><div class="rdz-h"><span>Safety tips</span></div><div class="rdz-l">';
+for(j=0;j<cfg.tp.length;j++){x=cfg.tp[j];o+='<details class="rdz-tip" style="--c:'+x.c+';--cb:'+rg(x.c,.3)+';--cl:'+rg(x.c,.6)+'"><summary><span class="rdz-ri">'+SV(x.ic)+'</span><b>'+esc(x.n)+'</b><i class="rdz-ch" aria-hidden="true"></i></summary><ul>'+x.p.map(function(t){return"<li>"+esc(t)+"</li>"}).join("")+'</ul></details>'}
+o+='</div></section><p class="rdz-note">Numbers are for India. If someone is in danger, dial 112 first.</p><div class="rdz-sosw"><a class="rdz-sosb" href="tel:112" aria-label="Call 112 emergency"><span class="rdz-sosi">'+PHI+'</span><b>SOS</b></a></div></div>';
+$("bls").innerHTML=o;$("bls").scrollTop=0;var t0=$("emtp");if(t0){t0.classList.remove("on");t0.setAttribute("aria-pressed","false")}$("bcn").textContent="24x7 helplines across Kerala"}
+function emTips(){var t=$("rdzt"),b=$("emtp"),ss,i,on;if(!t)return;on=t.hidden;t.hidden=!on;ss=$("bls").querySelectorAll(".rdz-s[data-g]");for(i=0;i<ss.length;i++)ss[i].hidden=on;b.classList.toggle("on",on);b.setAttribute("aria-pressed",on?"true":"false");$("bcn").textContent=on?"Stay safe on your trip":"24x7 helplines across Kerala";$("bls").scrollTop=0}
 var emi=0,emtm=0;
 function emst(){if(emtm){clearInterval(emtm);emtm=0}}
 function emgo(i){var tr=$("emtr"),c,n;if(!tr)return;c=tr.children;n=c.length-2;if(n<1)return;i=Math.max(0,Math.min(n,i));tr.scrollTo({left:c[i].offsetLeft,behavior:document.documentElement.classList.contains("lowend")?"auto":"smooth"})}
@@ -5280,7 +5282,7 @@ SORTI='<svg viewBox="0 0 24 24"><path d="M9 4L3 6.5v13L9 17l6 2.5 6-2.5v-13L15 6
 BEDI='<svg viewBox="0 0 24 24"><path d="M3 18V7M3 14h18v4M21 14v-2a3 3 0 0 0-3-3h-7v5"/><circle cx="7" cy="11" r="1.6"/></svg>',
 GRIDI='<path d="M4 4h6.500v6.500H4zM13.500 4H20v6.500h-6.500zM4 13.500h6.500V20H4zM13.500 13.500H20V20h-6.500z"/>',TAGI='<path d="M3 12V4h8l10 10-8 8z"/><circle cx="7.500" cy="8.500" r="1.200"/>',CROWNI='<path d="M3 8l4 4 5-7 5 7 4-4-2 11H5z"/>';
 function rupee(p){return"\u20b9"+Number(p).toLocaleString("en-IN")}
-function rtb(){var k;$("bbk").removeAttribute("style");$("tbl").classList.remove("on");for(k in TBH)$(k).innerHTML=TBH[k];$("tbs").setAttribute("aria-label","Search");$("tbf").setAttribute("aria-label","Filter by district");$("tbc").setAttribute("aria-label","Filter by category")}
+function rtb(){var k,te=$("emtp");if(te)te.hidden=true;$("bbk").removeAttribute("style");$("tbl").classList.remove("on");for(k in TBH)$(k).innerHTML=TBH[k];$("tbs").setAttribute("aria-label","Search");$("tbf").setAttribute("aria-label","Filter by district");$("tbc").setAttribute("aria-label","Filter by category")}
 function rf(){if(cfg.stay){if(mapMode&&!q&&mq){mq="";MS=null;mapFail=false;SB=MB||[]}rl()}else rn()}
 function loadAdmin(){if(cfg.loaded||typeof fetch==="undefined")return;cfg.loaded=1;var c0=cfg;
 fetch(cfg.file||"data/stays.json").then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(a){if(Array.isArray(a)&&a.length){c0.all=a;if(cfg===c0&&ov.classList.contains("open"))rst()}}).catch(function(){})}
@@ -5298,9 +5300,9 @@ function go(i){if(dn||i>=EP.length||used[i])return;used[i]=1;var ac=window.Abort
 fetch(EP[i]+"?data="+encodeURIComponent(qy),ac?{signal:ac.signal}:{}).then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(d){fin(parse(d))}).catch(function(){fails++;if(fails>=EP.length)fin(null);else go(i+1)})}
 go(0);tms.push(setTimeout(function(){go(1)},3000),setTimeout(function(){go(2)},6000),setTimeout(function(){fin(null)},10000))}
 function rst(){var j,c=$("bdl").children;SB=[];STA=[];MB=null;MS=null;mq="";mapMode=false;mapFail=false;mapFallback=false;mapTried=0;sf="All";so="near";fv=0;fpb="";fr=0;fmin="";fmax="";fg="";$("btg").classList.toggle("fso",!cfg.eat);q="";dd="";$("bq").value="";$("bq").placeholder=cfg.ph||"Search our stays";$("btg").classList.add("ds");$("tbl").classList.add("on");$("tbl").setAttribute("aria-pressed","true");$("tbc").classList.remove("on");TC={};TI={};for(j=0;j<cfg.o.length;j++){TC[cfg.o[j].k]=cfg.o[j].c;TI[cfg.o[j].k]=cfg.o[j].ic}
-$("bh2").classList.add("fz","fs","fst");$("bh2").classList.remove("fe","sx");$("btg").classList.remove("fo","sx");$("bp2").classList.add("fp","fw");$("bls").classList.remove("fo","fo6","em","em1");$("bls").classList.add("fl");
+var STY=cfg.t==="Stay";if(STY){$("bh2").classList.add("bic");$("bbk").setAttribute("tabindex","-1");$("bbk").setAttribute("aria-hidden","true")}else $("bh2").classList.add("fz","fs","fst");$("bh2").classList.remove("fe","sx");$("btg").classList.remove("fo","sx");$("bp2").classList.add("fp","fw");$("bls").classList.remove("fo","fo6","em","em1");$("bls").classList.add("fl");
 $("tbf").innerHTML=PINI;$("tbc").innerHTML=pin;$("tbc").setAttribute("aria-label","Choose district");$("tbc").setAttribute("aria-pressed","false");$("tbl").setAttribute("aria-label","Show our listings");$("tbs").setAttribute("aria-label","Search "+cfg.s[1]);$("bbk").innerHTML=cfg.tile||BEDI;
-$("bt2").innerHTML='<span class="fxti" style="--c:#0a7c80;--cb:rgba(10,124,128,.14)">'+(cfg.tile||BEDI)+'</span><span>'+esc(cfg.ti||"Find Your Stay")+'</span>';$("bcn").textContent=cfg.sb||"Find stays near you";
+if(STY)$("bt2").textContent=cfg.ti||"Find Your Stay";else $("bt2").innerHTML='<span class="fxti" style="--c:#0a7c80;--cb:rgba(10,124,128,.14)">'+(cfg.tile||BEDI)+'</span><span>'+esc(cfg.ti||"Find Your Stay")+'</span>';$("bcn").textContent=cfg.sb||"Find stays near you";
 $("bls").innerHTML='<div class="stc" id="stc"></div><div class="stm" id="stm">Finding '+cfg.s[1]+' near you...</div><div class="stl'+(cfg.eat?'':' stg6')+'" id="stl"></div>';
 $("stc").onclick=function(e){var b=e.target.closest("button");if(b){sf=b.getAttribute("data-f");rl()}};
 for(j=0;j<c.length;j++)c[j].classList.toggle("on",j===0);
@@ -5444,7 +5446,7 @@ var B5S={"Kerala Beaches":"Sun, sand and sunsets","Kerala Mountains":"Misty hill
 /* HERO category popups (Beaches ... Culture): header icon (same round icon as the Camps and Find Your Stay popups). Edit the icons here. */
 var B5I={beaches:'<path d="M3 20h18M12 20V9"/><path d="M4 9a8 8 0 0 1 16 0z"/>',mountains:'<path d="M3 20l6-11 4 7 3-4 5 8z"/>',backwater:'<path d="M4 13h16l-2 4H6z"/><path d="M12 13V5l5 6"/><path d="M3 21c2 0 2-1 4.5-1s2.5 1 4.5 1 2.5-1 4.5-1 2.5 1 4.5 1"/>',wildlife:'<circle cx="7" cy="10" r="1.8"/><circle cx="12" cy="7" r="1.8"/><circle cx="17" cy="10" r="1.8"/><path d="M12 12c-3 0-5 3-5 5 0 1.8 1.6 2.5 3 2.5s1.2-.5 2-.5.7.5 2 .5c1.4 0 3-.7 3-2.5 0-2-2-5-5-5z"/>',adventure:'<circle cx="12.5" cy="4.5" r="1.8"/><path d="M12.5 7.5l-2 5.5 3.5 3 .5 5M10.5 13L8 20M12 9.5l4 2M16.5 9v12"/>',waterfalls:'<path d="M5 3h14"/><path d="M8 3l-1.5 13M16 3l1.5 13"/><path d="M10.5 6v8M13.5 6v8"/><path d="M3.5 20.5c1-2.5 3.5-2.5 4.5 0M9 20.5c1-3 5-3 6 0M16 20.5c1-2.5 3.5-2.5 4.5 0"/>',culture:'<path d="M12 5V2.5"/><path d="M7 10a5 5 0 0 1 10 0"/><path d="M5 10h14v10.5H5z"/><path d="M10 20.5V16a2 2 0 0 1 4 0v4.5"/><path d="M3 20.5h18"/>'};
 function b5hdr(k){if(!B5I[k])return;$("bbk").innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true">'+B5I[k]+'</svg>';$("bbk").setAttribute("tabindex","-1");$("bbk").setAttribute("aria-hidden","true");$("bh2").classList.add("bic")}
-function op(k,b){btn=b;cfg=TY[k];$("bp2").classList.toggle("b5",["beaches","mountains","backwater","waterfalls","wildlife","adventure","culture"].indexOf(k)>=0);$("bp2").classList.toggle("bm",["beaches","mountains","backwater","waterfalls","wildlife","adventure","culture"].indexOf(k)>=0);fsel="";ssel=null;odsHide();$("bp2").classList.remove("trp");rtb();$("btg").classList.remove("ds");$("bh2").classList.remove("fst","ic","bic");$("bbk").removeAttribute("tabindex");$("bbk").removeAttribute("aria-hidden");BE=cfg.d||[];if(cur)sp(cur);if($("btg").classList.contains("sx"))ss(false);q="";dd="";ct="All";$("bq").value="";$("bt2").textContent=cfg.t;$("bq").placeholder="Search "+cfg.s[1]+" or districts";$("spc").querySelector(".ddh").textContent="Category";$("bh2").classList.remove("fs","fe");$("btg").classList.remove("fo");
+function op(k,b){btn=b;cfg=TY[k];$("bp2").classList.toggle("b5",["beaches","mountains","backwater","waterfalls","wildlife","adventure","culture","stay"].indexOf(k)>=0);$("bp2").classList.toggle("bm",["beaches","mountains","backwater","waterfalls","wildlife","adventure","culture","stay"].indexOf(k)>=0);$("bp2").classList.toggle("sty",k==="stay");fsel="";ssel=null;odsHide();$("bp2").classList.remove("trp");rtb();if(["beaches","mountains","backwater","waterfalls","wildlife","adventure","culture"].indexOf(k)>=0)$("tbf").innerHTML=pin;$("btg").classList.remove("ds");$("bh2").classList.remove("fst","ic","bic");$("bbk").removeAttribute("tabindex");$("bbk").removeAttribute("aria-hidden");BE=cfg.d||[];if(cur)sp(cur);if($("btg").classList.contains("sx"))ss(false);q="";dd="";ct="All";$("bq").value="";$("bt2").textContent=cfg.t;$("bq").placeholder="Search "+cfg.s[1]+" or districts";$("spc").querySelector(".ddh").textContent="Category";$("bh2").classList.remove("fs","fe");$("btg").classList.remove("fo");
 var c=$("bdl").children,j;for(j=0;j<c.length;j++)c[j].classList.toggle("on",j===0);
 $("bls").classList.remove("fo","fl","em","em1","fo6","tr4");$("bh2").classList.remove("fz");$("bp2").classList.remove("fp","fw");if(cfg.fuel){ro()}else if(cfg.tr){rt()}else if(cfg.stay){rst();loadAdmin()}else if(cfg.em){re()}else{bc();rn();b5hdr(k)}
 ov.classList.add("open");ov.setAttribute("aria-hidden","false");document.body.style.overflow="hidden";document.body.classList.add("pop-open");$("bp2").focus();$("bls").scrollTop=0;requestAnimationFrame(function(){$("bls").scrollTop=0})}
@@ -7875,25 +7877,26 @@ var WA_NUM="";
 var MAIL_TO="";
 function svg(k){return '<svg viewBox="0 0 24 24" aria-hidden="true">'+ic[k]+'</svg>'}
 function esc(t){return String(t).replace(/[&<>"]/g,function(m){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[m]})}
-var box,pn,body,ttl,sub,bg,back,last,prevOv,cur=null,depth=0,skip=0,tg,so,qi,xbt,sOn=false;
+var box,pn,body,ttl,sub,bg,back,last,prevOv,cur=null,depth=0,skip=0,tg,so,qi,xbt,sOn=false,cf,dd,ddOn=false;
 function push(n){try{history.pushState({cp:n},"");depth=n}catch(e){}}
 ic.pin='<path d="M12 22s7-6.2 7-12a7 7 0 0 0-14 0c0 5.8 7 12 7 12z"/><circle cx="12" cy="10" r="2.5"/>';
 ic.plus='<path d="M12 5v14M5 12h14"/>';
 ic.mail='<rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="M3.5 7l8.5 6 8.5-6"/>';
 ic.back='<path d="M15 5l-7 7 7 7"/>';
+ic.grid='<rect x="4" y="4" width="6.5" height="6.5" rx="1.5"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="1.5"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="1.5"/><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1.5"/>';
 function slug(t){return String(t).toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"")}
 var fc=-1,sq="",safeOn=false,sf,ch,sp,dvEl=null,dv=0,dvPush=0,dvLast=null,DV={i:0,p:[],k:null,x:null,c:null,nm:""},CL=[];
 function build(){if(box)return;box=document.createElement("div");box.className="cm-o";box.hidden=true;
-box.innerHTML='<div class="cm-p" role="dialog" aria-modal="true" aria-label="Camps" tabindex="-1"><div class="cm-h"><div class="cm-l"><span class="cm-hi" aria-hidden="true"><svg viewBox="0 0 24 24">'+ic.tent+'</svg></span><button type="button" class="cm-ib" id="gdBk" aria-label="Back to camps" hidden><svg viewBox="0 0 24 24">'+ic.back+'</svg></button></div><div class="cm-t"><h3 id="gdT">Camps</h3><p id="gdS"></p></div><div class="cm-r"><div class="cm-tg" id="gdTg" role="toolbar" aria-label="Camps tools"><input class="cm-q" id="gdQ" type="search" inputmode="search" enterkeyhint="search" placeholder="Search camps" autocomplete="off" aria-label="Search camps"><button type="button" class="cm-tb" id="gdSo" aria-label="Search camps" aria-expanded="false" title="Search"><svg viewBox="0 0 24 24">'+ic.search+'</svg></button><button type="button" class="cm-tb" id="gdSf" aria-label="Safety tips" aria-expanded="false" title="Safety tips"><svg viewBox="0 0 24 24">'+ic.safe+'</svg></button><button type="button" class="cm-tb" id="gdX" aria-label="Close" title="Close"><svg viewBox="0 0 24 24">'+ic.x+'</svg></button></div></div></div><div class="cm-bx"><div class="cm-ch" id="gdC"></div><div class="cm-b" id="gdB"></div><div class="cm-sf" id="gdSp" hidden></div></div></div>';
+box.innerHTML='<div class="cm-p" role="dialog" aria-modal="true" aria-label="Camps" tabindex="-1"><div class="cm-h"><div class="cm-l"><span class="cm-hi" aria-hidden="true"><svg viewBox="0 0 24 24">'+ic.tent+'</svg></span><button type="button" class="cm-ib" id="gdBk" aria-label="Back to camps" hidden><svg viewBox="0 0 24 24">'+ic.back+'</svg></button></div><div class="cm-t"><h3 id="gdT">Camps</h3><p id="gdS"></p></div><div class="cm-r"><div class="cm-tg" id="gdTg" role="toolbar" aria-label="Camps tools"><input class="cm-q" id="gdQ" type="search" inputmode="search" enterkeyhint="search" placeholder="Search camps or places" autocomplete="off" aria-label="Search camps"><button type="button" class="cm-tb" id="gdSo" aria-label="Search camps" aria-expanded="false" title="Search"><svg viewBox="0 0 24 24">'+ic.search+'</svg></button><button type="button" class="cm-tb" id="gdCf" aria-label="Filter by camp type" aria-expanded="false" aria-haspopup="true" title="Camp type"><svg viewBox="0 0 24 24">'+ic.grid+'</svg></button><button type="button" class="cm-tb" id="gdSf" aria-label="Safety tips" aria-expanded="false" title="Safety tips"><svg viewBox="0 0 24 24">'+ic.safe+'</svg></button><button type="button" class="cm-tb" id="gdX" aria-label="Close" title="Close"><svg viewBox="0 0 24 24">'+ic.x+'</svg></button></div></div></div><div class="cm-dd" id="gdDd" role="menu" aria-label="Camp type"><div class="cm-ddh">Camp type</div><div class="cm-ddl" id="gdC"></div></div><div class="cm-bx"><div class="cm-b" id="gdB"></div><div class="cm-sf" id="gdSp" hidden></div></div></div>';
 document.body.appendChild(box);pn=box.querySelector(".cm-p");body=box.querySelector("#gdB");ttl=box.querySelector("#gdT");sub=box.querySelector("#gdS");back=box.querySelector("#gdBk");ch=box.querySelector("#gdC");sp=box.querySelector("#gdSp");
-tg=box.querySelector("#gdTg");so=box.querySelector("#gdSo");sf=box.querySelector("#gdSf");qi=box.querySelector("#gdQ");xbt=box.querySelector("#gdX");
+tg=box.querySelector("#gdTg");so=box.querySelector("#gdSo");cf=box.querySelector("#gdCf");dd=box.querySelector("#gdDd");sf=box.querySelector("#gdSf");qi=box.querySelector("#gdQ");xbt=box.querySelector("#gdX");
 sp.innerHTML=safety();dvEl=document.createElement("div");dvEl.className="cm-dv";dvEl.hidden=true;box.appendChild(dvEl);dvEl.addEventListener("click",dvClick);var tx0=0,ty0=0;dvEl.addEventListener("touchstart",function(e){tx0=e.touches[0].clientX;ty0=e.touches[0].clientY},{passive:true});dvEl.addEventListener("touchend",function(e){var dx=e.changedTouches[0].clientX-tx0,dy=e.changedTouches[0].clientY-ty0;if(Math.abs(dx)>50&&Math.abs(dx)>Math.abs(dy)&&e.target.closest&&e.target.closest("#cmDg"))dvShow(DV.i+(dx<0?1:-1))},{passive:true});
 box.addEventListener("click",function(e){if(e.target===box)close()});
-xbt.onclick=function(){if(safeOn)safe(false);else if(sOn)tog(false);else close()};so.onclick=function(){if(safeOn)safe(false);tog(!sOn)};sf.onclick=function(){safe(!safeOn)};back.onclick=goBack;
+xbt.onclick=function(){if(ddOn)ddHide();else if(safeOn)safe(false);else if(sOn)tog(false);else close()};so.onclick=function(){ddHide();if(safeOn)safe(false);tog(!sOn)};sf.onclick=function(){ddHide();safe(!safeOn)};cf.onclick=function(){ddTog()};back.onclick=function(){ddHide();goBack()};
 box.addEventListener("keydown",function(e){if(e.key!=="Enter"&&e.key!==" ")return;var tp=e.target.closest&&e.target.closest(".cm-tp");if(tp){e.preventDefault();tp.click()}});
-box.addEventListener("click",function(e){var t=e.target;var cd=t.closest(".cm-c");if(cd&&!t.closest("a")&&!t.closest(".cm-dv")){var mb=cd.querySelector(".cm-mo");if(mb){dvOpen(+mb.getAttribute("data-d"),mb);return}}var tp=t.closest(".cm-tp");if(tp){var o=tp.classList.toggle("on");tp.setAttribute("aria-expanded",o?"true":"false");return}
-var b=t.closest("[data-a]");if(b){if(b.getAttribute("data-a")==="custom")custom();return}
-b=t.closest("[data-f]");if(b){fc=+b.getAttribute("data-f");chips();render(1);return}
+box.addEventListener("click",function(e){var t=e.target;if(ddOn&&!t.closest(".cm-dd")&&!t.closest("#gdCf"))ddHide();var cd=t.closest(".cm-c");if(cd&&!t.closest("a")&&!t.closest(".cm-dv")){var mb=cd.querySelector(".cm-mo");if(mb){dvOpen(+mb.getAttribute("data-d"),mb);return}}var tp=t.closest(".cm-tp");if(tp){var o=tp.classList.toggle("on");tp.setAttribute("aria-expanded",o?"true":"false");return}
+var b=t.closest("[data-a]");if(b){ddHide();if(b.getAttribute("data-a")==="custom")custom();return}
+b=t.closest("[data-f]");if(b){fc=+b.getAttribute("data-f");ddHide();chips();render(1);return}
 if(t.closest("#gdSubmit")){send(2);return}if(t.closest("#gdSend")){send(1);return}if(t.closest("#gdCopy")){send(0)}});
 box.addEventListener("input",function(e){if(e.target.id==="gdQ"){sq=e.target.value;render(0)}});
 }
@@ -7906,8 +7909,11 @@ function rows(a,ic){return a.map(function(x){return '<li><span class="sf-i">'+ic
 return '<div class="sf-w"><div class="sf-g"><section class="sf-s sf-do"><h4><span class="sf-pl">Do</span><span class="sf-ht">Things to do</span></h4><ul>'+rows(D,ok)+'</ul><div class="sf-pk"><h5>Carry these with you</h5><div class="sf-pg">'+K.map(function(k){return '<div class="sf-pi" style="--ic:'+k[2]+'"><span class="sf-pc"><svg viewBox="0 0 24 24" aria-hidden="true">'+k[1]+'</svg></span><b>'+esc(k[0])+'</b></div>'}).join("")+'</div></div></section><section class="sf-s sf-no"><h4><span class="sf-pl">Don\'t</span><span class="sf-ht">Things to avoid</span></h4><ul>'+rows(N,no)+'</ul></section></div>'
 +'</div>'}
 function safe(on){safeOn=on;sp.hidden=!on;sf.classList.toggle("on",on);sf.setAttribute("aria-expanded",on?"true":"false");pn.classList.toggle("sfx",on);xbt.setAttribute("aria-label",on?"Close safety tips":(sOn?"Close search":"Close"));xbt.setAttribute("title",on?"Close safety tips":(sOn?"Close search":"Close"));sub.textContent=subTxt();if(on){if(sOn)tog(false);sp.scrollTop=0}}
-function chipBtn(attr,k,c,n,cnt,on){return '<button type="button" class="cm-chip'+(on?' on':'')+'" '+attr+' style="--c:'+c+'"><svg viewBox="0 0 24 24" aria-hidden="true">'+ic[k]+'</svg><span>'+esc(n)+'</span>'+'</button>'}
-function chips(){var h=chipBtn('data-a="custom"',"plus","#7c3aed","Plan my camp",null,false).replace('class="cm-chip','class="cm-chip cm-plan')+chipBtn('data-f="-1"',"all","#0a7c80","All",total(),fc===-1);CATS.forEach(function(c,i){h+=chipBtn('data-f="'+i+'"',c.k,c.c,c.n,c.guides.length,fc===i)});ch.innerHTML=h}
+function chipBtn(attr,k,c,n,cnt,on){return '<button type="button" class="cm-di'+(on?' on':'')+'" role="menuitem" '+attr+'><svg viewBox="0 0 24 24" aria-hidden="true">'+ic[k]+'</svg><span>'+esc(n)+'</span></button>'}
+function chips(){var h=chipBtn('data-a="custom"',"plus","#7c3aed","Plan my camp",null,false).replace('class="cm-di','class="cm-di cm-plan')+'<div class="cm-dds"></div>'+chipBtn('data-f="-1"',"all","#0a7c80","All",total(),fc===-1);CATS.forEach(function(c,i){h+=chipBtn('data-f="'+i+'"',c.k,c.c,c.n,c.guides.length,fc===i)});ch.innerHTML=h;if(cf)cf.classList.toggle("act",fc>=0)}
+function ddPos(){var pr=pn.getBoundingClientRect(),br=cf.getBoundingClientRect(),w,t,l;dd.style.width="";w=dd.offsetWidth||260;if(window.innerWidth<=600){w=Math.min(280,pr.width-32);dd.style.width=w+"px"}t=Math.round(br.bottom-pr.top+10);l=Math.round(br.right-pr.left-w);l=Math.max(12,Math.min(l,pr.width-w-12));dd.style.left=l+"px";dd.style.top=t+"px";dd.style.maxHeight=Math.max(160,pr.height-t-12)+"px"}
+function ddHide(){if(!dd)return;ddOn=false;dd.classList.remove("show");if(cf){cf.classList.remove("on");cf.setAttribute("aria-expanded","false")}}
+function ddTog(){if(ddOn){ddHide();return}if(safeOn)safe(false);if(sOn)tog(false);ddOn=true;ddPos();dd.classList.add("show");cf.classList.add("on");cf.setAttribute("aria-expanded","true");var o=dd.querySelector(".cm-di.on");if(o&&o.scrollIntoView)try{o.scrollIntoView({block:"nearest"})}catch(e){}}
 function wl(g,c){var t="Hi, I found "+g.n.replace(/^Sample Camp - /,"")+" on Yathra Serv (Camps - "+c.n+"). I would like to know about availability and rates.";return "https://wa.me/"+String(g.w).replace(/\D/g,"")+"?text="+encodeURIComponent(t)}
 function price(e){if(!e)return"";var m=/^(From\s+)?(\u20B9[\d,]+)\s*(\/.*)?$/.exec(e);if(!m)return '<b>'+esc(e)+'</b>';return (m[1]?'<small>From</small>':'')+'<b>'+esc(m[2])+'</b>'+(m[3]?'<small>'+esc(m[3])+'</small>':'')}
 function card(o){var x=o.x,c=o.c,di=CL.push(o)-1,nm=x.n.replace(/^Sample Camp - /,""),src=x.i||("img/camps/"+slug(nm)+".jpg"),ft=(x.lang||"").split(/\s*,\s*/).filter(Boolean).slice(0,3);
@@ -7973,10 +7979,10 @@ window.open("https://wa.me/"+n+"?text="+encodeURIComponent(t),"_blank","noopener
 function dvClick(e){if(e.target===dvEl){dvClose();return}var b=e.target.closest("[data-a]");if(!b)return;var a=b.getAttribute("data-a");
 if(a==="x")dvClose();else if(a==="p")dvShow(DV.i-1);else if(a==="n")dvShow(DV.i+1);else if(a==="t")dvShow(+b.getAttribute("data-k"));else if(a==="av"||a==="wa")dvSend(a)}
 function goBack(){if(depth>=2){try{history.back();return}catch(e){}}home()}
-function home(){cur=null;safe(false);back.hidden=true;ttl.textContent="Camps";ch.hidden=false;so.hidden=false;pn.classList.remove("cm-form");chips();render(1)}
+function home(){cur=null;ddHide();safe(false);back.hidden=true;ttl.textContent="Camps";ch.hidden=false;so.hidden=false;cf.hidden=false;pn.classList.remove("cm-form");chips();render(1)}
 function sset(on){sOn=on;pn.classList.toggle("sx",on);tg.classList.toggle("on",on);so.classList.toggle("on",on);so.setAttribute("aria-expanded",on?"true":"false");xbt.setAttribute("aria-label",on?"Close search":"Close");xbt.setAttribute("title",on?"Close search":"Close")}
 function tog(on){if(so.hidden)return;if(!on){var had=qi.value!=="";qi.value="";sq="";sset(false);try{qi.blur()}catch(e){}if(had)render(1);return}sset(true);setTimeout(function(){try{qi.focus()}catch(e){}},60)}
-function custom(){if(depth<2)push(2);cur="form";safe(false);qi.value="";sq="";sset(false);so.hidden=true;ch.hidden=true;back.hidden=false;pn.classList.add("cm-form");ttl.textContent="Plan My Camp";sub.textContent="Request a camp made for your trip";
+function custom(){if(depth<2)push(2);cur="form";safe(false);qi.value="";sq="";sset(false);ddHide();so.hidden=true;cf.hidden=true;ch.hidden=true;back.hidden=false;pn.classList.add("cm-form");ttl.textContent="Plan My Camp";sub.textContent="Request a camp made for your trip";
 body.innerHTML='<div class="gd-fm">'
 +'<div class="gd-r2"><label class="gd-f"><span>Your name</span><input id="gdFn" maxlength="40" placeholder="e.g. Anu" autocomplete="name"></label>'
 +'<label class="gd-f"><span>Destination / place</span><input id="gdFp" maxlength="60" placeholder="e.g. Munnar" autocomplete="off"></label></div>'
@@ -8006,10 +8012,10 @@ if(wa){if(String(WA_NUM).replace(/\D/g,"").length<10){msg("The camp WhatsApp num
 function done(){msg("Request copied. Paste it anywhere to share.",1)}
 if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(t).then(done,function(){fb(t,done)});else fb(t,done)}
 function open(btn){build();last=btn;fc=-1;sq="";qi.value="";sset(false);home();push(1);box.hidden=false;prevOv=document.body.style.overflow;document.body.style.overflow="hidden";document.body.classList.add("pop-open");try{pn.focus()}catch(e){}}
-function hide(){if(!box||box.hidden)return;dvHide();box.hidden=true;document.body.classList.remove("pop-open");document.body.style.overflow=prevOv||"";if(last&&last.focus)try{last.focus()}catch(e){}}
+function hide(){if(!box||box.hidden)return;ddHide();dvHide();box.hidden=true;document.body.classList.remove("pop-open");document.body.style.overflow=prevOv||"";if(last&&last.focus)try{last.focus()}catch(e){}}
 function close(){if(!box||box.hidden)return;var d=depth;depth=0;hide();if(d>0){skip=1;try{history.go(-d)}catch(e){skip=0}}}
 window.addEventListener("popstate",function(e){if(skip){skip=0;return}if(!box||box.hidden)return;var n=e.state&&e.state.cp||0;if(n>=2)return;if(dv&&n===1){dvHide();dvPush=0;depth=1;return}if(n===1){depth=1;home()}else{depth=0;hide()}});
-document.addEventListener("keydown",function(e){if(dv&&(e.key==="ArrowLeft"||e.key==="ArrowRight")){e.preventDefault();dvShow(DV.i+(e.key==="ArrowLeft"?-1:1));return}if(e.key!=="Escape"||!box||box.hidden)return;if(dv){dvClose();return}if(safeOn){safe(false);return}if(sOn){tog(false);return}if(cur)goBack();else close()});
+document.addEventListener("keydown",function(e){if(dv&&(e.key==="ArrowLeft"||e.key==="ArrowRight")){e.preventDefault();dvShow(DV.i+(e.key==="ArrowLeft"?-1:1));return}if(e.key!=="Escape"||!box||box.hidden)return;if(dv){dvClose();return}if(ddOn){ddHide();return}if(safeOn){safe(false);return}if(sOn){tog(false);return}if(cur)goBack();else close()});
 R.addEventListener("click",function(e){var b=e.target.closest(".tlb");if(!b)return;var l=b.querySelector(".tll");if(l&&l.textContent.trim()==="Camps")open(b)});
 Array.prototype.forEach.call(document.querySelectorAll('.ct[data-k="camps"]'),function(b){b.addEventListener("click",function(){open(b)})});
 })();
@@ -12652,7 +12658,7 @@ function sClose(keep){var q=$("ayQ");$("ayTg").classList.remove("on");pn.classLi
 function build(){box=document.createElement("div");box.className="rc-o cm-o ay-o ayw-o";box.hidden=true;
 box.innerHTML='<div class="rc-p" role="dialog" aria-modal="true" aria-labelledby="ayTi" tabindex="-1"><div class="rc-h"><div class="rc-bg">'+sv(ICON)+'</div><div class="rc-top"><span class="rc-hi" aria-hidden="true">'+sv(ICON)+'</span>'
 +'<button type="button" class="rc-ib" id="ayBk" aria-label="Back to providers" hidden><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button><div class="rc-ti"><h3 id="ayTi">Ayurveda</h3><p id="ayS">Wellness</p></div>'
-+'<div class="cm-tg" id="ayTg" role="toolbar" aria-label="Ayurveda tools"><button type="button" class="rc-ib" id="ayQo" aria-label="Search providers" aria-expanded="false" title="Search"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg></button><input class="ay-q" id="ayQ" type="search" inputmode="search" enterkeyhint="search" placeholder="Search providers" autocomplete="off" aria-label="Search providers"><button type="button" class="rc-ib" id="ayFb" aria-label="Filters" aria-expanded="false" title="Filters"><svg viewBox="0 0 24 24"><path d="M4 6h16M7 12h10M10 18h4"/></svg><span class="ay-fn" id="ayFn" hidden></span></button><button type="button" class="rc-ib" id="ayIn" aria-label="Treatments, stay plans, where to go and safety tips" title="Treatments, stay plans, where to go and safety tips" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M4 5.5A1.5 1.5 0 0 1 5.5 4H11v15H5.5A1.5 1.5 0 0 0 4 20.5z"/><path d="M20 5.5A1.5 1.5 0 0 0 18.5 4H13v15h5.5a1.5 1.5 0 0 1 1.5 1.5z"/></svg></button><button type="button" class="rc-ib" id="ayX" aria-label="Close"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div></div></div>'
++'<div class="cm-tg" id="ayTg" role="toolbar" aria-label="Ayurveda tools"><button type="button" class="rc-ib" id="ayQo" aria-label="Search providers" aria-expanded="false" title="Search"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg></button><input class="ay-q" id="ayQ" type="search" inputmode="search" enterkeyhint="search" placeholder="Search providers" autocomplete="off" aria-label="Search providers"><button type="button" class="rc-ib" id="ayFb" aria-label="Filter by provider type" aria-expanded="false" title="Provider types"><svg viewBox="0 0 24 24"><rect x="4" y="4" width="6.5" height="6.5" rx="1.5"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="1.5"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="1.5"/><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1.5"/></svg><span class="ay-fn" id="ayFn" hidden></span></button><button type="button" class="rc-ib" id="ayIn" aria-label="Treatments, stay plans, where to go and safety tips" title="Treatments, stay plans, where to go and safety tips" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M9 18h6M10 21h4"/><path d="M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.200 1 2.100h5c0-.9.4-1.600 1-2.100A6 6 0 0 0 12 3z"/></svg></button><button type="button" class="rc-ib" id="ayX" aria-label="Close"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div></div></div>'
 +'<div class="rc-b" id="ayB"><div class="ay-ch" id="ayCh" role="tablist" aria-label="Ayurveda sections"></div><div id="ayC"></div>'
 +'<p class="ay-nt">This is general information, not medical advice. Please consult a qualified Ayurveda doctor before any treatment.</p></div>'
 +'<div class="dd ay-dd" id="ayDd" role="dialog" aria-label="Provider types"><div class="ddh">Provider types</div><div class="ddl" id="ayTy"></div></div></div>';
@@ -12685,7 +12691,7 @@ $("ayCh").innerHTML=tab?TB.map(function(x,k){return k?'<button type="button" rol
 if(tab===0){h=''
 
 +'<div class="ay-ax" id="ayAx"></div><div id="ayLs"></div>'}
-else if(tab===1){h='<p class="ay-in">Kerala is the home of Ayurveda. Here are the best known treatments, what they are and who they suit.</p><div class="ay-ng ay-trgrid">'+TR.map(function(t,i){var gf=String(t[3]).split(/\s*,\s*/).filter(Boolean).map(function(x){return'<i>'+esc(x.charAt(0).toUpperCase()+x.slice(1))+'</i>'}).join("");return'<article class="ay-tr" style="--k:'+KC[i%KC.length]+'"><div class="ay-trh"><span class="ay-trw">'+sv(ICON)+'</span><span class="ay-trn">'+(i<9?"0":"")+(i+1)+'</span></div><div class="ay-trt"><h4>'+esc(t[0])+'</h4><span>'+esc(t[1])+'</span></div><div class="ay-trb"><p>'+esc(t[4])+'</p><div class="ay-trm"><span class="ay-trk"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg><small>Time</small><b>'+esc(t[2])+'</b></span><div class="ay-trg"><small>Good for</small><div class="ay-trc">'+gf+'</div></div></div></div></article>'}).join("")+'</div>'}
+else if(tab===1){h='<p class="ay-in">Kerala is the home of Ayurveda. Here are the best known treatments, what they are and who they suit.</p><div class="ay-ng ay-trgrid">'+TR.map(function(t,i){var gf=String(t[3]).split(/\s*,\s*/).filter(Boolean).map(function(x){return'<i>'+esc(x.charAt(0).toUpperCase()+x.slice(1))+'</i>'}).join("");return'<article class="ay-tr" style="--k:'+KC[i%KC.length]+'"><div class="ay-trh"><span class="ay-trw">'+sv(ICON)+'</span><div class="ay-trt"><h4>'+esc(t[0])+'</h4><span>'+esc(t[1])+'</span></div></div><div class="ay-trb"><p class="ay-trp">'+esc(t[4])+'</p><div class="ay-trm"><span class="ay-trk"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg><small>Duration</small><b>'+esc(t[2])+'</b></span><div class="ay-trg"><small>Good for</small><div class="ay-trc">'+gf+'</div></div></div></div></article>'}).join("")+'</div>'}
 else if(tab===2){h='<p class="ay-in">Choose a stay that fits your holiday. Exact treatments and days differ from centre to centre, so confirm before booking.</p><div class="ay-spg">'+PL.map(function(p,i){var m=/^(\d+)\s+(.*)$/.exec(p[1]),n=m?+m[1]:0,pop=/popular/i.test(p[2]);return'<article class="ay-sp" style="--k:'+KC[(i*2+1)%KC.length]+';--p:'+Math.max(8,Math.min(100,Math.round(n/21*100)))+'">'+(pop?'<span class="ay-spp"><svg viewBox="0 0 24 24"><path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.200 9.500l6.100-.9z"/></svg>Most popular</span>':'')+'<div class="ay-sph'+(pop?' hp':'')+'"><span class="ay-spr">'+(m?'<b>'+esc(m[1])+'</b><small>'+esc(m[2])+'</small>':'<b>'+esc(p[1])+'</b>')+'</span><div class="ay-spx"><h4>'+esc(p[0])+'</h4><p>'+esc(p[2])+'</p></div></div><ul class="ay-spl">'+p[3].map(function(x){return'<li>'+esc(x)+'</li>'}).join("")+'</ul></article>'}).join("")+'</div><p class="ay-in" style="margin-top:14px">Tip: June to September, the monsoon, is traditionally seen as a good season for rejuvenation courses in Kerala.</p>'}
 else if(tab===3){var CT='<svg class="ct" viewBox="0 0 300 86" preserveAspectRatio="none" aria-hidden="true"><path d="M-10 70C40 40 80 90 140 60S240 30 310 55"/><path d="M-10 52C40 22 80 72 140 42S240 12 310 37"/><path d="M-10 34C40 4 80 54 140 24S240-6 310 19"/></svg>';h='<p class="ay-in">Ayurveda centres are found all over Kerala. These areas are popular with visitors.</p><div class="ay-wgg">'+WH.map(function(w,i){return'<article class="ay-wg" style="--k:'+KC[(i*2+2)%KC.length]+'"><div class="ay-wgb">'+CT+'<span class="ay-wgn">'+(i<9?"0":"")+(i+1)+'</span></div><span class="ay-wgi">'+sv(PIN)+'</span><div class="ay-wgx"><h4>'+esc(w[0])+'</h4><span class="ay-wgt">'+esc(w[1])+'</span><p>'+esc(w[2])+'</p></div></article>'}).join("")+'</div>'}
 else{h='<div class="ay-ng">'+SF.map(function(s,i){return'<article class="ay-n" style="--k:'+(i?"#6366f1":"#059669")+'"><div class="ay-nh"><span class="ay-ni">'+sv(TI[4])+'</span><div class="ay-nx"><h4>'+esc(s[0])+'</h4></div></div>'+chk(s[1])+'</article>'}).join("")+'<article class="ay-n ay-nw" style="--k:#ef4444"><div class="ay-nh"><span class="ay-ni">'+sv('<path d="M12 3l9.500 17h-19zM12 10v4.500M12 17.500v.01"/>')+'</span><div class="ay-nx"><h4>Be careful if</h4></div></div>'+chk(WN,'<path d="M12 7v6M12 17v.01"/>')+'</article></div>'}
@@ -15084,6 +15090,510 @@ html body #bp2.bm.b5 #bt2,html body .cm-p .cm-t h3,html body .ayw-o .rc-p .rc-ti
 }
 /* tablets: Ayurveda popup uses the same height and top position as the other eight */
 @media (min-width:601px) and (max-width:880px){html body .ayw-o.rc-o .rc-p{max-height:100%!important;height:100%!important}}
+</style>
+
+<style id="bmSearch">
+/* HERO category popups (Beaches, Mountains, Backwater, Wildlife, Adventure, Waterfalls, Culture) > BIG SCREENS (601px and wider):
+   when the search bar opens, the icon, the centred heading + sub heading and the toggle stay exactly where they are, and the search bar is short.
+   To change the search bar length, edit the 280px below. Small screens are not changed. */
+@media (min-width:601px){
+html body #bp2.b5 #bh2.bic.sx{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);grid-template-areas:"bk ti tg";align-items:center}
+html body #bp2.b5 #bh2.bic.sx #bbk{display:grid;grid-area:bk;justify-self:start}
+html body #bp2.b5 #bh2.bic.sx .bti{display:block;grid-area:ti;margin:0;text-align:center}
+html body #bp2.b5 #bh2.bic.sx .btg{grid-area:tg;justify-self:end;flex:none;width:280px;max-width:280px}
+html body #bp2.b5 #bh2.bic.sx .btg .tbi{min-width:0}
+}
+</style>
+
+<style id="bmHeader2">
+/* AYURVEDA POPUP header: same design and behaviour as the Beaches, Mountains, Backwater, Wildlife, Adventure, Waterfalls and Culture popups.
+   Same toggle (height, close button, sliders icon, active look), same dropdown (position, check mark) and same search bar (short bar on big screens,
+   full-width bar on phones). Ayurveda cards and sections are NOT changed. */
+html body .ayw-o #ayTg{box-sizing:border-box;height:44px!important;gap:2px}
+@media (max-width:600px){html body .ayw-o #ayTg{height:41px!important}}
+html body .ayw-o #ayTg #ayX{margin-left:2px;background:rgba(255,255,255,.26)!important;border:1px solid rgba(255,255,255,.34)!important;box-shadow:none!important}
+@media (hover:hover){html body .ayw-o #ayTg #ayX:hover{background:rgba(255,255,255,.34)!important}}
+html body .ayw-o #ayTg .rc-ib.on,html body .ayw-o #ayTg #ayFb.on{background:rgba(255,255,255,.26)!important;color:#fff!important;box-shadow:0 1px 3px rgba(0,20,30,.14)!important}
+html body .ayw-o #ayTg .rc-ib svg{stroke-width:2}
+@media (min-width:601px){html body .ayw-o .rc-top>#ayTg{position:relative;top:-2px}html body .ayw-o .rc-top>.rc-ti{position:relative;top:-4px}}
+@media (max-width:600px){html body .ayw-o .rc-top>#ayTg{position:relative;top:-4px}html body .ayw-o .rc-top>.rc-ti{position:relative;top:-5px}}
+html body .ayw-o .ay-dd .di.on{display:flex;align-items:center;gap:10px}
+html body .ayw-o .ay-dd .di.on::after{content:"";flex:none;width:16px;height:16px;margin-left:auto;background:currentColor;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7'/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7'/%3E%3C/svg%3E") center/contain no-repeat}
+@media (min-width:601px){
+html body .ayw-o .cm-tg.on{width:280px}
+html body .ayw-o .cm-tg.on .ay-q{box-sizing:border-box;flex:1 1 auto;width:auto;min-width:0}
+}
+@media (max-width:600px){
+html body .ayw-o .ay-dd.show{top:60px!important;bottom:auto!important;left:13px!important;transform:none!important;width:280px!important;max-height:calc(100% - 79px)!important}
+html body .ayw-o .rc-p.sx .rc-top>.rc-hi,html body .ayw-o .rc-p.sx .rc-top>.rc-ti{display:none!important}
+html body .ayw-o .rc-p.sx .rc-top{display:flex}
+html body .ayw-o .rc-p.sx .rc-top>.cm-tg{flex:1 1 auto;width:auto;max-width:none}
+html body .ayw-o .rc-p.sx .cm-tg.on .ay-q{box-sizing:border-box;flex:1 1 auto;width:auto;min-width:0}
+}
+</style>
+
+<style id="bmHeader3">
+/* AYURVEDA popup: the dark backdrop behind the popup is now the same plain dark tint as behind the Beaches, Mountains, Backwater, Wildlife, Adventure,
+   Waterfalls and Culture popups. The coloured gradient glow and the blur are removed. To change the backdrop of all, edit the colour below. */
+html body .ayw-o.rc-o.cm-o.ay-o{background-image:none!important;background-color:rgba(4,40,46,.5)!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+</style>
+
+<style id="bmHeader4">
+/* AYURVEDA > Plans & tips (Treatments, Stay Plans, Where to Go, Safety Tips): the round header icon is removed and the back icon shows in its place.
+   The toggle pill behind the close icon is removed too, so only the close icon shows. Providers list header is not changed. */
+html body .ayw-o .rc-p.rc-sub .rc-top>.rc-hi{display:none!important}
+html body .ayw-o .rc-p.rc-sub .rc-top>#ayBk{display:grid}
+html body .ayw-o .rc-p.rc-sub .rc-top>#ayBk[hidden]{display:none}
+html body .ayw-o .rc-p.rc-sub .cm-tg,html body .ayw-o .rc-p.rc-sub #ayTg{background:transparent!important;border:0!important;padding:0!important;box-shadow:none!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+html body .ayw-o .rc-p.rc-sub #ayTg #ayX{margin:0;background:transparent!important;border:0!important;box-shadow:none!important}
+@media (hover:hover){html body .ayw-o .rc-p.rc-sub #ayTg #ayX:hover{background:rgba(255,255,255,.18)!important}}
+</style>
+
+<style id="ayGlassTabs">
+/* AYURVEDA > Plans & tips: hover / selected look of Treatments, Stay Plans, Where to Go, Safety Tips and the close icon = Ayurveda header icon design
+   (translucent white fill rgba(255,255,255,.14), 1px border rgba(255,255,255,.34), rounded square, white icon).
+   The tab strip border/background and the close button size + position are the same as before. */
+html body .ayw-o .ay-ch button{border-radius:12px;color:rgba(255,255,255,.78)}
+html body .ayw-o .ay-ch button .ay-tl,html body .ayw-o .ay-ch button .ay-ti{color:inherit}
+@media (hover:hover){
+html body .ayw-o .ay-ch button:not(.on):hover{background:rgba(255,255,255,.14);box-shadow:inset 0 0 0 1px rgba(255,255,255,.34);color:#fff}
+}
+html body .ayw-o .ay-ch button.on{background:rgba(255,255,255,.14);box-shadow:inset 0 0 0 1px rgba(255,255,255,.34);color:#fff}
+html body .ayw-o .ay-ch button.on .ay-tl,html body .ayw-o .ay-ch button.on .ay-ti{color:#fff}
+/* Close icon: background on the button itself, so its size and position do not change */
+html body .ayw-o .rc-p.rc-sub #ayTg #ayX{box-sizing:border-box;border:1px solid rgba(255,255,255,.34)!important;border-radius:12px!important;background:rgba(255,255,255,.14)!important;box-shadow:none!important;color:#fff!important}
+@media (hover:hover){html body .ayw-o .rc-p.rc-sub #ayTg #ayX:hover{background:rgba(255,255,255,.22)!important}}
+</style>
+<style id="ayPlanV2">
+/* AYURVEDA > Stay Plans (v2): left-aligned plan cards, 3 per line on big screens (2 on tablets, 1 on phones). Big duration number with a length bar (out of 21 days),
+   plan name + summary, then an inclusions list with check marks. "Most popular" tag sits top right. Accent colour of each card is --k (KC palette). */
+html body .ayw-o .ay-spg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;align-items:stretch}
+@media (max-width:1000px){html body .ayw-o .ay-spg{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:640px){html body .ayw-o .ay-spg{grid-template-columns:1fr}}
+html body .ayw-o .ay-sp{position:relative;display:flex;flex-direction:column;gap:14px;padding:22px 20px 20px;border-radius:22px;overflow:visible;border:1px solid rgba(255,255,255,.26);background:radial-gradient(130% 110px at 0 0,color-mix(in srgb,var(--k) 30%,transparent),transparent 70%),rgba(255,255,255,.07);box-shadow:0 6px 18px rgba(0,0,0,.16);transition:transform .2s,border-color .2s,box-shadow .2s}
+@media (hover:hover){html body .ayw-o .ay-sp:hover{transform:translateY(-4px);border-color:color-mix(in srgb,var(--k) 60%,rgba(255,255,255,.4));box-shadow:0 14px 28px rgba(0,0,0,.3)}}
+html body .ayw-o .ay-spp{position:absolute;top:14px;right:14px;margin:0;display:inline-flex;align-items:center;gap:4px;padding:3px 10px 3px 8px;border-radius:999px;font-size:10.5px;font-weight:700;letter-spacing:.04em;color:#fff;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.4)}
+html body .ayw-o .ay-spp svg{width:11px;height:11px;fill:#fcd34d;stroke:none}
+html body .ayw-o .ay-sph,html body .ayw-o .ay-sph.hp{display:flex;flex-direction:column;align-items:stretch;gap:10px;padding:0}
+html body .ayw-o .ay-spr{display:flex;flex-wrap:wrap;align-items:baseline;gap:0 7px;width:auto;height:auto;border-radius:0;background:none;text-align:left;place-items:initial;color:#fff}
+html body .ayw-o .ay-spr b{display:inline;font-size:44px;font-weight:800;line-height:1;letter-spacing:-.03em;color:#fff}
+html body .ayw-o .ay-spr small{display:inline;margin:0;font-size:12px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:color-mix(in srgb,var(--k) 40%,#fff)}
+html body .ayw-o .ay-spr::after{content:"";flex:0 0 100%;height:6px;margin-top:10px;border-radius:6px;background:linear-gradient(90deg,var(--k) calc(var(--p)*1%),rgba(255,255,255,.18) 0)}
+html body .ayw-o .ay-spx h4{margin:0;font-size:18px;font-weight:700;line-height:1.25;letter-spacing:0;color:#fff}
+html body .ayw-o .ay-spx p{margin:4px 0 0;font-size:13px;line-height:1.5;color:rgba(255,255,255,.82)}
+html body .ayw-o .ay-spl{display:flex;flex-direction:column;gap:9px;margin:0;padding:14px 0 0;list-style:none;border-top:1px dashed rgba(255,255,255,.28)}
+html body .ayw-o .ay-spl li{position:relative;padding:0 0 0 28px;font-size:13px;line-height:1.5;color:rgba(255,255,255,.88)}
+html body .ayw-o .ay-spl li:last-child{padding-bottom:0}
+html body .ayw-o .ay-spl li::before{content:"";position:absolute;left:0;top:1px;width:18px;height:18px;box-sizing:border-box;border-radius:50%;border:1.5px solid color-mix(in srgb,var(--k) 78%,#fff);background:color-mix(in srgb,var(--k) 30%,transparent);z-index:auto}
+html body .ayw-o .ay-spl li::after,html body .ayw-o .ay-spl li:last-child::after{display:block;content:"";position:absolute;left:6px;top:5px;bottom:auto;width:5px;height:9px;box-sizing:border-box;border:solid #fff;border-width:0 2px 2px 0;border-radius:0;background:none;transform:rotate(45deg) scale(.8)}
+html body .ayw-o .ay-spl li:last-child::before{background:color-mix(in srgb,var(--k) 30%,transparent)}
+@media (max-width:420px){html body .ayw-o .ay-sp{padding:20px 16px 18px}html body .ayw-o .ay-spr b{font-size:38px}}
+</style>
+<style id="ayWhereV3">
+/* AYURVEDA > Where to Go (v3): map-style cards, no numbers, no solid header. Faint contour-map lines fill the card behind the text; a glass pin tile sits top-left,
+   then place name, outlined tag pill and description. 3 per line on big screens (2 on tablets, 1 on phones). Accent colour of each card is --k (KC palette). */
+html body .ayw-o .ay-wgg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;align-items:stretch}
+@media (max-width:1000px){html body .ayw-o .ay-wgg{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:640px){html body .ayw-o .ay-wgg{grid-template-columns:1fr}}
+html body .ayw-o .ay-wg{position:relative;display:flex;flex-direction:column;gap:14px;padding:20px 20px 22px;border-radius:22px;overflow:hidden;border:1px solid rgba(255,255,255,.26);background:radial-gradient(110% 120px at 100% 0,color-mix(in srgb,var(--k) 28%,transparent),transparent 70%),rgba(255,255,255,.07);box-shadow:0 6px 18px rgba(0,0,0,.16);transition:transform .2s,border-color .2s,box-shadow .2s}
+@media (hover:hover){html body .ayw-o .ay-wg:hover{transform:translateY(-4px);border-color:color-mix(in srgb,var(--k) 60%,rgba(255,255,255,.4));box-shadow:0 14px 28px rgba(0,0,0,.3)}html body .ayw-o .ay-wg:hover .ay-wgb svg.ct{opacity:.5}}
+html body .ayw-o .ay-wgb{position:absolute;inset:0;height:auto;z-index:0;pointer-events:none;background:none;border:0;-webkit-mask-image:linear-gradient(to bottom,transparent 15%,#000 100%);mask-image:linear-gradient(to bottom,transparent 15%,#000 100%)}
+html body .ayw-o .ay-wgb svg.ct{position:absolute;inset:0;width:100%;height:100%;fill:none;stroke:color-mix(in srgb,var(--k) 55%,#fff);stroke-width:1.2;opacity:.28;transition:opacity .2s}
+html body .ayw-o .ay-wgn{display:none}
+html body .ayw-o .ay-wgi{position:relative;z-index:1;flex:none;align-self:flex-start;display:grid;place-items:center;width:52px;height:52px;margin:0;border-radius:16px;border:1.5px solid color-mix(in srgb,var(--k) 75%,#fff);background:color-mix(in srgb,var(--k) 35%,transparent);color:#fff;box-shadow:none}
+html body .ayw-o .ay-wgi svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+html body .ayw-o .ay-wgx{position:relative;z-index:1;display:flex;flex-direction:column;align-items:flex-start;gap:10px;padding:0}
+html body .ayw-o .ay-wgx h4{margin:0;font-size:19px;font-weight:700;line-height:1.25;letter-spacing:0;color:#fff}
+html body .ayw-o .ay-wgt{align-self:flex-start;display:inline-flex;align-items:center;gap:6px;padding:3px 11px 3px 9px;border-radius:999px;background:color-mix(in srgb,var(--k) 18%,transparent);border:1.5px solid color-mix(in srgb,var(--k) 78%,#fff);color:#fff;font-size:11.5px;font-weight:600;line-height:1.4}
+html body .ayw-o .ay-wgt::before{content:"";flex:none;width:5px;height:5px;border-radius:50%;background:var(--k)}
+html body .ayw-o .ay-wgx p{margin:0;padding-top:12px;border-top:1px dashed rgba(255,255,255,.28);font-size:13px;line-height:1.7;color:rgba(255,255,255,.86)}
+</style>
+<style id="aySafeV3">
+/* AYURVEDA > Safety Tips (v3): three glass checklist cards side by side (Before you book | During your stay | Be careful if). Accent per card: green, blue, red.
+   Header = glass icon tile + title; each tip is its own row with a ring check mark and a thin divider. 3 per line on big screens, 2 on tablets, 1 on phones. */
+html body .ayw-o .ay-ng{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;align-items:stretch}
+@media (max-width:1000px){html body .ayw-o .ay-ng,html body .ayw-o .ay-ng:has(.ay-nw){grid-template-columns:repeat(2,minmax(0,1fr))}html body .ayw-o .ay-n.ay-nw{grid-column:1/-1}html body .ayw-o .ay-nw .ay-nl{display:grid;grid-template-columns:1fr 1fr;gap:0 24px}}
+@media (max-width:640px){html body .ayw-o .ay-ng,html body .ayw-o .ay-ng:has(.ay-nw){grid-template-columns:1fr}html body .ayw-o .ay-nw .ay-nl{display:flex}}
+@media (min-width:1001px){html body .ayw-o .ay-ng:has(.ay-nw){grid-template-columns:repeat(3,minmax(0,1fr))}html body .ayw-o .ay-n.ay-nw{grid-column:auto}html body .ayw-o .ay-nw .ay-nl{display:flex}}
+html body .ayw-o .ay-ng .ay-n:nth-child(1){--k:#34d399!important}
+html body .ayw-o .ay-ng .ay-n:nth-child(2){--k:#60a5fa!important}
+html body .ayw-o .ay-ng .ay-n.ay-nw{--k:#f87171!important}
+html body .ayw-o .ay-n{position:relative;display:flex;flex-direction:column;gap:6px;padding:20px 20px 12px;border-radius:22px;overflow:hidden;border:1px solid rgba(255,255,255,.26);background:radial-gradient(120% 110px at 0 0,color-mix(in srgb,var(--k) 30%,transparent),transparent 70%),rgba(255,255,255,.07);box-shadow:0 6px 18px rgba(0,0,0,.16);transition:transform .2s,border-color .2s,box-shadow .2s}
+html body .ayw-o .ay-n.ay-nw{background:radial-gradient(120% 110px at 0 0,color-mix(in srgb,var(--k) 34%,transparent),transparent 70%),rgba(248,113,113,.06);border-color:color-mix(in srgb,var(--k) 55%,rgba(255,255,255,.3))}
+@media (hover:hover){html body .ayw-o .ay-n:hover{transform:translateY(-4px);border-color:color-mix(in srgb,var(--k) 65%,rgba(255,255,255,.4));box-shadow:0 14px 28px rgba(0,0,0,.3)}}
+html body .ayw-o .ay-nh{display:flex;align-items:center;gap:12px;padding-bottom:14px}
+html body .ayw-o .ay-ni,html body .ayw-o .ay-n.ay-nw .ay-ni{flex:none;width:46px;height:46px;display:grid;place-items:center;border-radius:14px;color:#fff;background:color-mix(in srgb,var(--k) 32%,transparent);border:1.5px solid color-mix(in srgb,var(--k) 78%,#fff)}
+html body .ayw-o .ay-ni svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+html body .ayw-o .ay-nx h4{margin:0;font-size:17px;font-weight:700;line-height:1.3;letter-spacing:0;color:#fff}
+html body .ayw-o .ay-nl{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:0}
+html body .ayw-o .ay-nl li{display:flex;align-items:flex-start;gap:12px;padding:12px 0;border-top:1px solid rgba(255,255,255,.16);font-size:13.5px;line-height:1.55;color:rgba(255,255,255,.88)}
+html body .ayw-o .ay-nl li svg{flex:none;width:22px;height:22px;margin-top:0;padding:5px;box-sizing:border-box;border-radius:50%;color:#fff;background:color-mix(in srgb,var(--k) 30%,transparent);border:1.5px solid color-mix(in srgb,var(--k) 78%,#fff);fill:none;stroke:currentColor;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
+</style>
+<style id="ayTreatV7">
+/* AYURVEDA > Treatments: centred glass tiles, FOUR per line on big screens (3 on tablets, 2 on phones). No solid header, no numbers.
+   Soft accent glow behind a dashed-ring icon; name, tagline, description; duration pill and "Good for" chips at the bottom. Accent of each tile is --k (KC palette). */
+html body .ayw-o .ay-trgrid{position:static;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;padding:2px 0}
+html body .ayw-o .ay-trgrid::before{display:none}
+html body .ayw-o .ay-tr{position:relative;display:flex;flex-direction:column;align-items:center;gap:0;padding:24px 18px 20px;border-radius:22px;overflow:visible;text-align:center;border:1px solid rgba(255,255,255,.26);background:radial-gradient(120% 75% at 50% 0,color-mix(in srgb,var(--k) 28%,transparent) 0,transparent 72%),rgba(255,255,255,.07);box-shadow:0 6px 18px rgba(0,0,0,.16);transition:transform .2s,border-color .2s,box-shadow .2s}
+html body .ayw-o .ay-tr::before{display:none}
+@media (hover:hover){html body .ayw-o .ay-tr:hover{transform:translateY(-4px);border-color:color-mix(in srgb,var(--k) 55%,rgba(255,255,255,.4));box-shadow:0 14px 28px rgba(0,0,0,.3)}}
+html body .ayw-o .ay-tr .ay-trh{display:flex;flex-direction:column;align-items:center;gap:10px;padding:0;background:none;overflow:visible}
+html body .ayw-o .ay-tr .ay-trw{position:static;display:grid;place-items:center;width:64px;height:64px;border-radius:50%;color:#fff;background:radial-gradient(circle,color-mix(in srgb,var(--k) 55%,transparent) 0,color-mix(in srgb,var(--k) 12%,transparent) 100%);border:1.5px dashed color-mix(in srgb,var(--k) 70%,#fff);box-shadow:none}
+html body .ayw-o .ay-tr .ay-trw svg{width:28px;height:28px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+html body .ayw-o .ay-tr .ay-trt{min-width:0}
+html body .ayw-o .ay-tr .ay-trt h4{margin:0;font-size:17px;font-weight:700;line-height:1.25;color:#fff;letter-spacing:0;text-shadow:none}
+html body .ayw-o .ay-tr .ay-trt span{display:block;margin-top:4px;font-size:12px;font-weight:600;line-height:1.4;color:color-mix(in srgb,var(--k) 40%,#fff)}
+html body .ayw-o .ay-tr .ay-trb{display:flex;flex-direction:column;align-items:center;gap:12px;flex:1;width:100%;padding:12px 0 0;border:0}
+html body .ayw-o .ay-tr .ay-trp{margin:0;font-size:13px;line-height:1.65;color:rgba(255,255,255,.84)}
+html body .ayw-o .ay-tr .ay-trm{display:flex;flex-direction:column;align-items:center;gap:10px;width:100%;margin-top:auto;padding-top:12px;border-top:1px dashed rgba(255,255,255,.28)}
+html body .ayw-o .ay-tr .ay-trk{display:inline-flex;align-items:center;gap:6px;padding:5px 12px 5px 9px;border-radius:999px;font-size:12px;color:#fff;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.34)}
+html body .ayw-o .ay-tr .ay-trk svg{width:15px;height:15px;flex:none;fill:none;stroke:#fff;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+html body .ayw-o .ay-tr .ay-trk small{display:none}
+html body .ayw-o .ay-tr .ay-trk b{font-weight:700;color:#fff;white-space:nowrap}
+html body .ayw-o .ay-tr .ay-trg{display:flex;flex-direction:column;align-items:center;gap:6px;width:100%;min-width:0;max-width:100%}
+html body .ayw-o .ay-tr .ay-trg small{display:block;font-size:9.5px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:rgba(255,255,255,.62)}
+html body .ayw-o .ay-tr .ay-trc{display:flex;flex-wrap:wrap;justify-content:center;gap:6px;width:100%;max-width:100%;min-width:0}
+html body .ayw-o .ay-tr .ay-trc i{box-sizing:border-box;display:inline-flex;align-items:center;justify-content:center;gap:6px;max-width:100%;min-width:0;padding:4px 11px 4px 9px;border-radius:14px;font-style:normal;font-size:11.5px;font-weight:600;line-height:1.35;text-align:left;white-space:normal;overflow-wrap:anywhere;color:#fff;background:color-mix(in srgb,var(--k) 18%,transparent);border:1.5px solid color-mix(in srgb,var(--k) 78%,#fff)}
+html body .ayw-o .ay-tr .ay-trc i::before{content:"";flex:none;width:5px;height:5px;border-radius:50%;background:var(--k)}
+@media (max-width:1000px){html body .ayw-o .ay-trgrid{grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}}
+@media (max-width:640px){html body .ayw-o .ay-trgrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:560px){
+html body .ayw-o .ay-trgrid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+html body .ayw-o .ay-tr{padding:16px 10px 12px;border-radius:18px}
+html body .ayw-o .ay-tr .ay-trw{width:48px;height:48px}
+html body .ayw-o .ay-tr .ay-trw svg{width:22px;height:22px}
+html body .ayw-o .ay-tr .ay-trt h4{font-size:14.5px}
+html body .ayw-o .ay-tr .ay-trt span{font-size:11px}
+html body .ayw-o .ay-tr .ay-trp{font-size:11.5px;line-height:1.55}
+html body .ayw-o .ay-tr .ay-trk{font-size:11px;padding:4px 10px 4px 8px}
+}
+</style>
+<style id="cmBeachHdr">
+/* CAMPS POPUP header = same as the Beaches, Mountains, Backwater, Wildlife, Adventure, Waterfalls and Culture popups.
+   Toggle: search, camp type filter (grid icon), safety tips, close (highlighted). The camp type buttons row is now a dropdown under the grid icon
+   (Plan my camp + all camp types, check mark on the selected one). Search bar = short bar (280px) on big screens, full width on phones.
+   Camp cards are NOT changed. */
+html body .cm-p .cm-tg,html body .cm-p .cm-tg .cm-tb{position:relative}
+html body .cm-p .cm-tg .cm-tb.on{box-shadow:0 1px 3px rgba(0,20,30,.14)!important}
+html body .cm-p .cm-tg #gdX{box-sizing:border-box;margin-left:2px;background:rgba(255,255,255,.26)!important;border:1px solid rgba(255,255,255,.34)!important}
+@media (hover:hover){html body .cm-p .cm-tg #gdX:hover{background:rgba(255,255,255,.34)!important}}
+html body .cm-p .cm-tg.on #gdX{margin-left:2px}
+html body .cm-p .cm-tg.on #gdCf{display:none}
+html body .cm-p .cm-tb.act::after{content:"";position:absolute;top:7px;right:7px;width:7px;height:7px;border-radius:50%;background:#fff;box-shadow:0 0 0 2px rgba(6,38,42,.55);pointer-events:none}
+html body .cm-p .cm-tb:focus-visible,html body .cm-p .cm-di:focus-visible{outline:2px solid #fff;outline-offset:2px}
+@media (min-width:601px){html body .cm-p.sx .cm-tg.on{max-width:280px}}
+/* list starts at the same distance under the header as in the Beaches popup */
+html body .cm-p .cm-b{padding-top:28px}
+/* dropdown */
+html body .cm-p .cm-dd{position:absolute;z-index:30;top:0;left:0;box-sizing:border-box;width:260px;max-height:calc(100% - 24px);display:flex;flex-direction:column;padding:8px;border-radius:14px;background:rgba(6,38,42,.84);border:1px solid rgba(255,255,255,.34);-webkit-backdrop-filter:blur(18px) saturate(150%);backdrop-filter:blur(18px) saturate(150%);box-shadow:0 14px 34px rgba(0,0,0,.35),inset 0 1px 1px rgba(255,255,255,.3);visibility:hidden;opacity:0;pointer-events:none;transition:opacity .15s}
+html body .cm-p .cm-dd.show{visibility:visible;opacity:1;pointer-events:auto}
+html body .cm-p .cm-ddh{flex:none;padding:6px 10px 8px;font-size:13px;font-weight:600;letter-spacing:0;text-transform:none;color:rgba(255,255,255,.78)}
+html body .cm-p .cm-ddl{flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;scrollbar-width:none}
+html body .cm-p .cm-ddl::-webkit-scrollbar{display:none}
+html body .cm-p .cm-di{display:flex;align-items:center;gap:10px;width:100%;height:40px;margin:0 0 2px;padding:0 10px;box-sizing:border-box;border:0;border-radius:9px;background:transparent;box-shadow:none;color:#fff;font-family:inherit;font-size:14px;font-weight:500;line-height:1;text-align:left;cursor:pointer;-webkit-tap-highlight-color:transparent}
+html body .cm-p .cm-di svg{flex:none;width:17px;height:17px;stroke:currentColor;stroke-width:2;color:rgba(255,255,255,.78)}
+html body .cm-p .cm-di span{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+@media (hover:hover){html body .cm-p .cm-di:hover{background:rgba(255,255,255,.22)}}
+html body .cm-p .cm-di.on{background:rgba(255,255,255,.18);font-weight:600}
+html body .cm-p .cm-di.on svg{color:#fff}
+html body .cm-p .cm-di.on::after{content:"";flex:none;width:16px;height:16px;margin-left:auto;background:currentColor;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7'/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7'/%3E%3C/svg%3E") center/contain no-repeat}
+html body .cm-p .cm-dds{height:1px;margin:4px 6px 6px;background:rgba(255,255,255,.16)}
+@media (max-width:600px){html body .cm-p .cm-dd{width:min(280px,calc(100% - 32px))}html body .cm-p .cm-b{padding-top:22px}}
+/* Safety tips panel: dark glass like the rest of the popup (the text was white on a white panel) */
+html body .cm-p .cm-sf{background:none}
+html body .cm-p .sf-s{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.26);box-shadow:none}
+/* tick / cross icons: solid coloured circle with a white mark */
+html body .cm-p .sf-i{width:28px;height:28px;color:#fff;background:var(--sc);border:2px solid color-mix(in srgb,var(--sc) 55%,#fff);box-shadow:0 0 0 3px color-mix(in srgb,var(--sc) 28%,transparent)}
+html body .cm-p .sf-i svg{width:15px;height:15px;stroke:#fff;stroke-width:3.4}
+html body .cm-p .sf-do{--sc:#22a559}
+html body .cm-p .sf-no{--sc:#e5484d}
+/* Carry these with you: bright icons on a stronger tile, readable labels */
+html body .cm-p .sf-pi{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.3)}
+html body .cm-p .sf-pc{width:52px;height:52px;color:color-mix(in srgb,var(--ic) 38%,#fff);background:color-mix(in srgb,var(--ic) 38%,rgba(255,255,255,.06));border:1.5px solid color-mix(in srgb,var(--ic) 60%,#fff)}
+html body .cm-p .sf-pc svg{width:27px;height:27px;stroke-width:2.1}
+html body .cm-p .sf-pc,html body .cm-p .sf-pc svg{color:#fff}
+html body .cm-p .sf-pc svg{stroke:#fff}
+html body .cm-p .sf-pi b{color:#fff;font-size:13.5px;font-weight:700}
+/* low-end devices: no blur */
+html.lite body .cm-p .cm-dd,html.lowend body .cm-p .cm-dd{background:#072a2f;-webkit-backdrop-filter:none;backdrop-filter:none;box-shadow:0 6px 16px rgba(0,0,0,.35);transition:none}
+@media (prefers-reduced-motion:reduce){html body .cm-p .cm-dd{transition:none}}
+</style>
+<style id="campsBackdrop">
+/* CAMPS popup: the page behind it is now the same plain dark tint (no blur) as behind Beaches, Mountains, Backwater, Wildlife, Adventure, Waterfalls, Culture and Ayurveda. */
+html body .cm-o:has(.cm-p[aria-label="Camps"]){background:rgba(4,40,46,.5)!important;background-image:none!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+</style>
+<style id="hdrSame">
+/* BEACHES, MOUNTAINS, BACKWATER, WILDLIFE, ADVENTURE, WATERFALLS, CULTURE, AYURVEDA, CAMPS: same title / sub heading position and same gap between the header and the first row of cards.
+   Header height, icon sizes and text sizes were already the same in all nine. Cards are NOT changed. */
+@media (min-width:601px){
+html body .cm-p .cm-t{position:relative;top:-1px}
+html body .cm-p .cm-t p{margin-top:2px}
+html body .ayw-o .rc-p .rc-ti p{margin-top:3px}
+html body .ayw-o .rc-p .rc-top>.rc-ti{position:relative;top:-3px}
+html body .ayw-o .rc-p:not(.rc-sub) .rc-b{padding:26px 20px 40px}
+}
+@media (max-width:600px){
+html body .cm-p .cm-t{position:relative;top:-1px;margin-left:-2px}
+html body .cm-p .cm-b{padding-left:14px;padding-right:14px}
+html body .ayw-o .rc-p .rc-top>.rc-ti{margin-left:-2px}
+html body .ayw-o .rc-p:not(.rc-sub) .rc-b{padding:14px 14px 40px}
+}
+</style>
+<style id="campFormUpdate">
+/* CAMPS > Plan My Camp (update): clear example texts in the fields, Submit = same outline design as Copy, WhatsApp = readable green outline (no solid colour). */
+html body .cm-p.cm-form .gd-f input::placeholder,html body .cm-p.cm-form .gd-f textarea::placeholder{color:rgba(255,255,255,.62)!important;opacity:1!important;font-weight:500}
+html body .cm-p.cm-form .gd-f input::-webkit-input-placeholder,html body .cm-p.cm-form .gd-f textarea::-webkit-input-placeholder{color:rgba(255,255,255,.62)!important;opacity:1!important;font-weight:500}
+html body .cm-p.cm-form .gd-f input:focus::placeholder,html body .cm-p.cm-form .gd-f textarea:focus::placeholder{color:rgba(255,255,255,.4)!important}
+/* Submit + Copy: same outline glass button */
+html body .cm-p.cm-form .gd-ac>.gd-sb,html body .cm-p.cm-form .gd-ac>.gd-sc{background:transparent!important;background-image:none!important;border:1.5px solid rgba(255,255,255,.34)!important;color:#fff!important;box-shadow:none!important}
+/* WhatsApp: bright green outline + text, soft see-through green tint */
+html body .cm-p.cm-form .gd-ac>.gd-go{background:linear-gradient(135deg,rgba(74,222,128,.18),rgba(74,222,128,.06))!important;border:1.5px solid #4ade80!important;color:#86efac!important;text-shadow:0 1px 2px rgba(0,0,0,.35);box-shadow:none!important}
+@media (hover:hover){
+html body .cm-p.cm-form .gd-ac>.gd-sb:hover,html body .cm-p.cm-form .gd-ac>.gd-sc:hover{background:rgba(255,255,255,.14)!important;border-color:rgba(255,255,255,.6)!important}
+html body .cm-p.cm-form .gd-ac>.gd-go:hover{background:linear-gradient(135deg,rgba(74,222,128,.3),rgba(74,222,128,.12))!important;color:#bbf7d0!important}}
+</style>
+<style id="campCalUpdate">
+/* CAMPS > Check-in date fields (Plan My Camp + camp details enquiry): custom calendar, same glass design as the hero booking calendar. */
+html body .cm-o #gdFd,html body .cm-o #cmFd{-webkit-appearance:none;appearance:none;cursor:pointer;padding-right:34px!important;background-repeat:no-repeat!important;background-position:right 8px center!important;background-size:20px 20px!important;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%237ee8ea' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='3.5' y='5' width='17' height='15.5' rx='3'/%3E%3Cpath d='M3.5 10h17M8 3v4M16 3v4'/%3E%3C/svg%3E")!important;color-scheme:dark}
+html body .cm-o #gdFd::-webkit-calendar-picker-indicator,html body .cm-o #cmFd::-webkit-calendar-picker-indicator{display:none;-webkit-appearance:none}
+html body .cm-o #gdFd:focus,html body .cm-o #cmFd:focus{border-color:#7ee8ea}
+.cmc-bk{position:fixed;inset:0;z-index:70;display:none;background:linear-gradient(160deg,rgba(4,36,42,.3),rgba(4,24,30,.4))}
+.cmc-bk.show{display:block}
+.cmc{position:fixed;top:12px;bottom:12px;left:12px;right:12px;z-index:71;margin:auto;width:min(340px,calc(100vw - 24px));height:fit-content;max-height:calc(100dvh - 24px);display:none;overflow-y:auto;color:#fff;border:1px solid rgba(255,255,255,.42);border-radius:30px;
+background:radial-gradient(110% 70% at 0% 0%,rgba(255,255,255,.2),transparent 62%),radial-gradient(90% 60% at 100% 100%,rgba(255,255,255,.1),transparent 62%),linear-gradient(155deg,rgba(18,40,48,.72),rgba(6,20,28,.66));
+-webkit-backdrop-filter:blur(18px) saturate(170%);backdrop-filter:blur(18px) saturate(170%);box-shadow:inset 0 1px 1px rgba(255,255,255,.55),inset 0 -1px 2px rgba(255,255,255,.12),0 24px 60px rgba(0,20,30,.35);font-family:inherit}
+.cmc.show{display:block;animation:cmcIn .18s ease-out}
+@keyframes cmcIn{from{opacity:0;transform:scale(.96)}to{opacity:1;transform:none}}
+.cmc-h{display:flex;align-items:center;justify-content:space-between;padding:18px 18px 12px}
+.cmc-h b{font-size:17px;font-weight:800;letter-spacing:.02em;text-shadow:0 1px 3px rgba(0,0,0,.3)}
+.cmc-h button{width:38px;height:38px;padding:0;border:1px solid rgba(255,255,255,.4);border-radius:50%;background:linear-gradient(145deg,rgba(255,255,255,.14),rgba(255,255,255,.03));color:#fff;font-size:22px;font-weight:700;line-height:1;cursor:pointer;box-shadow:inset 0 1px 1px rgba(255,255,255,.4);transition:transform .15s,background .15s,border-color .15s}
+.cmc-h button:hover:not(:disabled){border-color:#fff;background:linear-gradient(145deg,rgba(255,255,255,.28),rgba(255,255,255,.08))}
+.cmc-h button:active:not(:disabled){transform:scale(.92)}
+.cmc-h button:disabled{opacity:.3;cursor:default}
+.cmc-w,.cmc-g{display:grid;grid-template-columns:repeat(7,1fr);text-align:center}
+.cmc-w{margin:0 16px;padding:10px 0 6px;border-top:1px solid rgba(255,255,255,.28)}
+.cmc-w i{font-style:normal;font-size:12px;font-weight:800;letter-spacing:.06em;color:rgba(255,255,255,.9)}
+.cmc-w i:first-child{color:#ffc4ad}
+.cmc-g{padding:4px 16px 10px;row-gap:4px}
+.cmc-g button{position:relative;height:42px;margin:0 1px;padding:0;border:1px solid transparent;border-radius:50%;background:none;color:#fff;font:700 15px inherit;font-family:inherit;text-shadow:0 1px 2px rgba(0,0,0,.45);cursor:pointer;transition:background .12s,transform .12s,border-color .12s}
+.cmc-g>:nth-child(7n+1):not(.sl){color:#ffc4ad}
+.cmc-g button:hover:not(:disabled):not(.sl){border-color:rgba(255,255,255,.4);background:linear-gradient(145deg,rgba(255,255,255,.28),rgba(255,255,255,.08))}
+.cmc-g button:active:not(:disabled){transform:scale(.94)}
+.cmc-g button.td:not(.sl){border-color:#fff;font-weight:800}
+.cmc-g button.td::after{content:"";position:absolute;left:50%;bottom:4px;width:4px;height:4px;margin-left:-2px;border-radius:50%;background:currentColor}
+.cmc-g button.sl{border-color:rgba(255,255,255,.9);background:linear-gradient(145deg,rgba(255,255,255,.34),rgba(255,255,255,.1));color:#fff;font-weight:800;box-shadow:inset 0 1px 1px rgba(255,255,255,.5),0 0 14px rgba(255,255,255,.22)}
+.cmc-g button:disabled{opacity:.5;cursor:default;background:none;color:rgba(255,255,255,.9);text-decoration:line-through;text-decoration-color:rgba(255,255,255,.4)}
+.cmc-f{display:flex;justify-content:center;padding:0 16px 16px}
+.cmc-f button{height:36px;padding:0 18px;border:1px solid rgba(255,255,255,.4);border-radius:18px;background:transparent;color:#fff;font:700 13px inherit;font-family:inherit;cursor:pointer}
+.cmc-f[hidden]{display:none}
+</style>
+<script>
+(function(){
+var SEL="#gdFd,#cmFd",bk,pop,hd,tt,gr,ft,inp=null,vy,vm,today,base,sel=null,ok=false;
+function pad(n){return(n<10?"0":"")+n}
+function build(){if(pop)return;
+bk=document.createElement("div");bk.className="cmc-bk";
+pop=document.createElement("div");pop.className="cmc";pop.setAttribute("role","dialog");pop.setAttribute("aria-label","Choose check-in date");
+pop.innerHTML='<div class="cmc-h"><button type="button" data-c="p" aria-label="Previous month">&lsaquo;</button><b></b><button type="button" data-c="n" aria-label="Next month">&rsaquo;</button></div><div class="cmc-w"><i>S</i><i>M</i><i>T</i><i>W</i><i>T</i><i>F</i><i>S</i></div><div class="cmc-g"></div><div class="cmc-f" hidden><button type="button" data-c="x">Clear date</button></div>';
+document.body.appendChild(bk);document.body.appendChild(pop);
+tt=pop.querySelector("b");gr=pop.querySelector(".cmc-g");ft=pop.querySelector(".cmc-f");
+bk.addEventListener("click",hide);
+pop.addEventListener("click",function(e){var b=e.target.closest("button");if(!b)return;var c=b.getAttribute("data-c");
+if(c==="p"){mv(-1)}else if(c==="n"){mv(1)}else if(c==="x"){put("")}else if(b.hasAttribute("data-d")){put(vy+"-"+pad(vm+1)+"-"+pad(+b.getAttribute("data-d")))}});
+}
+function mv(d){var n=vy*12+vm+d;if(n<base||n-base>11)return;vy=Math.floor(n/12);vm=n%12;draw()}
+function draw(){var f=new Date(vy,vm,1),n=new Date(vy,vm+1,0).getDate(),h="",i,d,dt,c;
+tt.textContent=f.toLocaleDateString("en-IN",{month:"long",year:"numeric"});
+for(i=0;i<f.getDay();i++)h+="<span></span>";
+for(d=1;d<=n;d++){dt=new Date(vy,vm,d);c=(+dt==+today?"td ":"")+(sel&&+dt==+sel?"sl":"");h+='<button type="button" data-d="'+d+'" class="'+c+'"'+(dt<today?" disabled":"")+'>'+d+'</button>'}
+gr.innerHTML=h;pop.querySelector('[data-c="p"]').disabled=vy*12+vm<=base;pop.querySelector('[data-c="n"]').disabled=vy*12+vm-base>=11;ft.hidden=!sel}
+function show(el){build();inp=el;today=new Date();today.setHours(0,0,0,0);base=today.getFullYear()*12+today.getMonth();
+var m=/^(\d{4})-(\d{2})-(\d{2})$/.exec(el.value||"");sel=m?new Date(+m[1],+m[2]-1,+m[3]):null;
+var s=sel&&sel>=today?sel:today;vy=s.getFullYear();vm=s.getMonth();draw();
+bk.classList.add("show");pop.classList.add("show");ok=true}
+function hide(){if(!pop||!pop.classList.contains("show"))return;pop.classList.remove("show");bk.classList.remove("show");var el=inp;inp=null;if(el)try{el.blur()}catch(e){}}
+function put(v){if(!inp)return;inp.value=v;inp.dispatchEvent(new Event("input",{bubbles:true}));inp.dispatchEvent(new Event("change",{bubbles:true}));hide()}
+function mine(t){return t&&t.closest&&t.closest(".cm-o")&&t.matches&&t.matches(SEL)}
+function lock(e){var t=e.target;if(mine(t))t.readOnly=true}
+document.addEventListener("pointerdown",lock,true);document.addEventListener("touchstart",lock,true);document.addEventListener("focusin",lock,true);
+document.addEventListener("click",function(e){var t=e.target;if(!mine(t))return;e.preventDefault();e.stopPropagation();t.readOnly=true;show(t)},true);
+document.addEventListener("keydown",function(e){var t=e.target;
+if(pop&&pop.classList.contains("show")&&e.key==="Escape"){e.preventDefault();e.stopPropagation();hide();return}
+if(!mine(t))return;if(e.key==="Enter"||e.key===" "||e.key==="ArrowDown"){e.preventDefault();show(t)}else if(e.key==="Backspace"||e.key==="Delete"){e.preventDefault();t.value=""}else if(e.key!=="Tab"){e.preventDefault()}},true);
+window.addEventListener("popstate",function(){if(ok&&pop&&pop.classList.contains("show")){pop.classList.remove("show");bk.classList.remove("show");inp=null}ok=false});
+})();
+</script>
+<style id="stayBeachStyle">
+/* STAY popup: same design as Beaches, Mountains, Backwater, Wildlife, Adventure, Waterfalls, Culture, Ayurveda and Camps (glass panel, square icon, left heading, same toggle and dropdowns).
+   Stay cards, filters and details are NOT changed. */
+@media (min-width:900px){html body #bp2.b5.sty .bl.fl{grid-template-columns:minmax(0,1fr)}}
+html body #bp2.sty #bt2{display:block}
+html body #bp2.sty #bt2 .fxti{display:none}
+</style>
+<style id="stayFilterStyle">
+/* STAY popup > Sort & filter: new glass design (same look as the Stay types dropdown and the Camps popup).
+   Only the design changes. Options, filtering and buttons work as before. */
+html body #bp2.sty #spo{padding:10px 12px 12px}
+html body #bp2.sty #spo .ddh{text-align:left;padding:6px 4px 4px;font-size:13px;font-weight:600;letter-spacing:0;text-transform:none;color:rgba(255,255,255,.78)}
+html body #bp2.sty #sto .sfs{display:flex;align-items:center;gap:10px;padding:16px 2px 9px;font-size:12.5px;font-weight:700;letter-spacing:0;text-transform:none;color:rgba(255,255,255,.78)}
+html body #bp2.sty #sto .sfs:first-child{padding-top:6px}
+html body #bp2.sty #sto .sfs::after{content:"";flex:1;height:1px;background:rgba(255,255,255,.2)}
+/* option buttons: sort tiles, "Stay for" pills, rating */
+html body #bp2.sty #sto .sfk{border:1px solid rgba(255,255,255,.28);background:rgba(255,255,255,.1);color:#fff;font-weight:600;-webkit-backdrop-filter:none;backdrop-filter:none;box-shadow:none}
+html body #bp2.sty #sto .sft{border-radius:12px;padding:10px 11px;gap:9px;white-space:nowrap}
+html body #bp2.sty #sto .sft svg{opacity:.85;color:#fff}
+html body #bp2.sty #sto .sfk.on{border-color:rgba(255,255,255,.9);background:linear-gradient(145deg,rgba(255,255,255,.34),rgba(255,255,255,.1));color:#fff;box-shadow:inset 0 1px 1px rgba(255,255,255,.5),0 0 12px rgba(255,255,255,.16)}
+html body #bp2.sty #sto .sft.on svg{opacity:1}
+html body #bp2.sty #sto .sft.on svg{color:#7ee8ea;stroke-width:2.3}
+@media (hover:hover){html body #bp2.sty #sto .sfk:hover:not(.on){background:rgba(255,255,255,.2);border-color:rgba(255,255,255,.5)}}
+/* rating segmented control */
+html body #bp2.sty #sto .sfseg{gap:3px;padding:3px;border:1px solid rgba(255,255,255,.26);border-radius:14px;background:rgba(255,255,255,.08)}
+html body #bp2.sty #sto .sfseg .sfk{border:1px solid transparent;border-radius:11px;background:transparent}
+html body #bp2.sty #sto .sfseg .sfk.on{border-color:rgba(255,255,255,.85);background:linear-gradient(145deg,rgba(255,255,255,.34),rgba(255,255,255,.1))}
+/* price boxes */
+html body #bp2.sty #sto .sfp{padding:2px 0 0}
+html body #bp2.sty #sto .sfp input{height:42px;border:1px solid rgba(255,255,255,.28);border-radius:12px;background:rgba(255,255,255,.1);color:#fff;font-size:15px;font-weight:600}
+html body #bp2.sty #sto .sfp input::placeholder{color:rgba(255,255,255,.6);opacity:1;font-weight:500}
+html body #bp2.sty #sto .sfp input:focus{border-color:#7ee8ea;box-shadow:0 0 0 3px rgba(126,232,234,.22)}
+html body #bp2.sty #sto .sfp .sfi em{color:rgba(255,255,255,.85)}
+html body #bp2.sty #sto .sfp i{color:rgba(255,255,255,.7)}
+/* verified switch */
+html body #bp2.sty #sto .sfrow{margin-top:18px;border:1px solid rgba(255,255,255,.28);border-radius:14px;background:rgba(255,255,255,.1);color:#fff}
+html body #bp2.sty #sto .sfrow>svg{stroke:#7ee8ea}
+html body #bp2.sty #sto .sfrt small{color:rgba(255,255,255,.7)}
+html body #bp2.sty #sto .sfsw{background:rgba(255,255,255,.3)}
+html body #bp2.sty #sto .sfrow.on{border-color:#7ee8ea;background:linear-gradient(135deg,rgba(126,232,234,.2),rgba(126,232,234,.06))}
+html body #bp2.sty #sto .sfrow.on .sfsw{background:#7ee8ea}
+/* footer buttons */
+html body #bp2.sty #spo .sfft{gap:10px;margin-top:6px;padding:12px 0 0;border-top:1px solid rgba(255,255,255,.2)}
+html body #bp2.sty #spo .sfft button{height:44px;border-radius:12px;font-weight:700}
+html body #bp2.sty #spo .sfft .sfr{margin:0;border:1.5px solid rgba(255,255,255,.4);background:transparent;color:#fff}
+html body #bp2.sty #spo .sfft .sfdn{border:1.5px solid #7ee8ea;background:linear-gradient(135deg,rgba(126,232,234,.3),rgba(126,232,234,.1));color:#fff}
+@media (hover:hover){html body #bp2.sty #spo .sfft .sfr:hover{background:rgba(255,255,255,.14)}html body #bp2.sty #spo .sfft .sfdn:hover{background:linear-gradient(135deg,rgba(126,232,234,.42),rgba(126,232,234,.16))}}
+</style>
+<style id="stayLoadingText">
+/* STAY popup: "Finding stays near you..." message (and the other status messages shown in the same line) in clear white. */
+html body #bp2.sty .stm{color:#fff;font-size:13.5px;font-weight:600;padding:2px 4px;text-shadow:0 1px 3px rgba(0,0,0,.45)}
+</style>
+<style id="emergencyRedesign">
+/* EMERGENCY popup (v3): same glass design as the Beaches, Mountains, Backwater, Waterfalls, Wildlife, Adventure, Culture, Stay, Ayurveda and Camps popups.
+   Dark-tinted frosted glass panel, white text, thin white borders, bordered square header icon, flat rounded toggle with the close button.
+   No solid colours: every card, chip and button is translucent glass; the helpline colours only tint the icon tiles. Wider and taller than before. */
+@media (min-width:601px){html:root:root:root:root body .ov.bo .bp.bp.bp:has(#bh2.fe.ic){width:min(1100px,100%);max-width:1100px;height:min(560px,100%);max-height:100%}}
+html:root:root:root:root body .ov.bo .bp.bp.bp:has(#bh2.fe.ic){--ink:#fff;--mute:rgba(255,255,255,.78);--line:rgba(255,255,255,.34);--card:rgba(255,255,255,.14);color:#fff;background-image:linear-gradient(145deg,rgba(255,255,255,.22),rgba(255,255,255,.07));background-color:rgba(6,38,42,.24);border:1px solid rgba(255,255,255,.38);border-radius:20px;-webkit-backdrop-filter:blur(16px) saturate(150%);backdrop-filter:blur(16px) saturate(150%);box-shadow:0 18px 40px rgba(0,0,0,.2),inset 0 1px 1px rgba(255,255,255,.5)}
+html.lite body .ov.bo .bp.bp.bp:has(#bh2.fe.ic),html.lowend body .ov.bo .bp.bp.bp:has(#bh2.fe.ic){background-image:none!important;background-color:rgba(8,42,48,.78)!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;box-shadow:0 6px 20px rgba(0,0,0,.3)!important}
+@media (max-width:600px){html:root:root:root:root body .ov.bo .bp.bp.bp:has(#bh2.fe.ic){border-radius:20px 20px 0 0;height:62vh;height:62dvh;max-height:62dvh}}
+/* header */
+html:root:root:root:root body .ov.bo .bp.bp.bp:has(#bh2.fe.ic) #bh2.bh2.bh2.fz.fs.fe.ic{padding:16px;column-gap:14px;align-items:center;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);grid-template-areas:"bk ti tg";background:none;border:0}
+html:root:root:root:root body .ov.bo .bp.bp.bp:has(#bh2.fe.ic) #bh2.bh2.fz.ic .bk{justify-self:start;align-self:center;width:40px;height:40px;border-radius:12px;pointer-events:none;color:#fff;border:1px solid rgba(255,255,255,.34);background:rgba(255,255,255,.14);box-shadow:none;-webkit-backdrop-filter:none;backdrop-filter:none}
+html:root:root:root:root body .ov.bo .bp.bp.bp:has(#bh2.fe.ic) #bh2.bh2.fz.ic .bk svg{width:20px;height:20px;stroke-width:2}
+html:root:root:root:root body .ov.bo .bp.bp.bp:has(#bh2.fe.ic) #bh2.bh2.fz.ic .bti{width:auto;justify-self:center;align-self:center;text-align:center;min-width:0;margin:0}
+html:root:root:root:root body .ov.bo .bp.bp.bp:has(#bh2.fe.ic) #bh2.bh2.fz.ic .bti h3{justify-content:center;text-align:center;margin:0;font-size:19px;font-weight:700;line-height:1.25;letter-spacing:0;color:#fff;text-shadow:0 1px 3px rgba(0,0,0,.35)}
+html:root:root:root:root body .ov.bo .bp.bp.bp:has(#bh2.fe.ic) #bh2.bh2.fz.ic .bti p{margin:2px 0 0;font-size:13px;font-weight:500;color:rgba(255,255,255,.78);opacity:1;text-align:center;text-shadow:0 1px 3px rgba(0,0,0,.35)}
+html:root:root:root:root body .ov.bo .bp.bp.bp:has(#bh2.fe.ic) #bh2.bh2.fz.ic .btg{justify-self:end;align-self:center;height:auto;padding:3px;gap:2px;border-radius:12px;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.34);box-shadow:none;-webkit-backdrop-filter:none;backdrop-filter:none}
+html:root:root:root:root body .ov.bo .bp.bp.bp:has(#bh2.fe.ic) #bh2.bh2.fz.ic .btg .tb.cl2{width:36px;height:36px;border-radius:9px;background:rgba(255,255,255,.26);border:1px solid rgba(255,255,255,.34);box-shadow:none;color:#fff}
+html:root:root:root:root body .ov.bo .bp.bp.bp:has(#bh2.fe.ic) #bh2.bh2.fz.ic .btg .tb.cl2 svg{width:18px;height:18px;stroke-width:2.2}
+@media (max-width:600px){html:root:root:root:root body .ov.bo .bp.bp.bp:has(#bh2.fe.ic) #bh2.bh2.bh2.fz.fs.fe.ic{padding:16px;grid-template-columns:auto minmax(0,1fr) auto}html:root:root:root:root body .ov.bo .bp.bp.bp:has(#bh2.fe.ic) #bh2.bh2.fz.ic .bti,html:root:root:root:root body .ov.bo .bp.bp.bp:has(#bh2.fe.ic) #bh2.bh2.fz.ic .bti h3,html:root:root:root:root body .ov.bo .bp.bp.bp:has(#bh2.fe.ic) #bh2.bh2.fz.ic .bti p{justify-self:start;justify-content:flex-start;text-align:left}html:root:root:root:root body .ov.bo .bp.bp.bp:has(#bh2.fe.ic) #bh2.bh2.fz.ic .bti{width:100%}html:root:root:root:root body .ov.bo .bp.bp.bp:has(#bh2.fe.ic) #bh2.bh2.fz.ic .bti h3{font-size:16px}html:root:root:root:root body .ov.bo .bp.bp.bp:has(#bh2.fe.ic) #bh2.bh2.fz.ic .bti p{font-size:12px}}
+html body .bp:has(#bh2.fe) .bl.em{display:block;padding:0 16px}
+@media (max-width:600px){html body .bp:has(#bh2.fe) .bl.em{padding:0 16px}}
+/* content */
+.rdz{display:grid;grid-template-columns:minmax(0,1fr);column-gap:20px;align-items:start;max-width:1060px;margin:0 auto;padding-bottom:16px;color:#fff}
+@media (min-width:860px){.rdz{grid-template-columns:repeat(2,minmax(0,1fr))}.rdz>.rdz-sos,.rdz>.rdz-top,.rdz>.rdz-q,.rdz>.rdz-chips,.rdz>.rdz-none,.rdz>.rdz-tp,.rdz>.rdz-note{grid-column:1/-1}.rdz-tp .rdz-l{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}.rdz-tp .rdz-tip:nth-child(2){border-top:0}}
+.rdz [hidden]{display:none!important}
+.rdz a{color:inherit;text-decoration:none;-webkit-tap-highlight-color:transparent}
+.rdz-s{padding:0;min-width:0}
+.rdz-s:first-of-type{padding:0}
+/* SOS card (red tinted glass) */
+.rdz-sos{position:relative;display:flex;align-items:center;gap:16px;padding:18px;border-radius:20px;color:#fff!important;background:linear-gradient(135deg,rgba(248,113,113,.46),rgba(239,68,68,.14));border:1px solid rgba(255,255,255,.42);box-shadow:inset 0 1px 1px rgba(255,255,255,.5),0 10px 26px rgba(0,0,0,.18);overflow:hidden;isolation:isolate}
+.rdz-sos::before{content:"";position:absolute;width:190px;height:190px;right:-60px;top:-90px;border-radius:50%;background:radial-gradient(circle,rgba(255,255,255,.2),transparent 68%);z-index:-1}
+.rdz-sb{position:relative;flex:none;width:62px;height:62px;border-radius:50%;display:grid;place-items:center;background:rgba(255,255,255,.2);border:1px solid rgba(255,255,255,.7);box-shadow:inset 0 1px 1px rgba(255,255,255,.6);color:#fff;font-weight:800;font-size:16px;letter-spacing:.03em}
+.rdz-sb i{position:absolute;inset:-1px;border-radius:50%;border:2px solid rgba(255,255,255,.7);animation:rdzPulse 1.8s ease-out infinite}
+@keyframes rdzPulse{0%{transform:scale(1);opacity:.9}100%{transform:scale(1.55);opacity:0}}
+.rdz-st{display:flex;flex-direction:column;min-width:0;flex:1}
+.rdz-st b{font-size:clamp(19px,4.6vw,24px);font-weight:700;letter-spacing:-.01em;line-height:1.15;text-shadow:0 1px 3px rgba(0,0,0,.3)}
+.rdz-st small{margin-top:3px;font-size:13px;color:rgba(255,255,255,.88);line-height:1.35}
+.rdz-sc{flex:none;display:flex;flex-direction:column;align-items:center;gap:4px;font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase}
+.rdz-sc svg{width:46px;height:46px;padding:12px;border-radius:50%;background:rgba(255,255,255,.22);border:1px solid rgba(255,255,255,.7);color:#fff;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round;box-shadow:inset 0 1px 1px rgba(255,255,255,.6)}
+.rdz-sc em{font-style:normal}
+@media (hover:hover){.rdz-sos:hover{background:linear-gradient(135deg,rgba(248,113,113,.58),rgba(239,68,68,.2))}}
+.rdz-sos:active,.rdz-big:active,.rdz-r:active{transform:scale(.985)}
+/* one-tap cards */
+.rdz-top{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:14px}
+.rdz-big{display:flex;flex-direction:column;align-items:center;gap:7px;padding:16px 8px 14px;border-radius:18px;background:linear-gradient(145deg,rgba(255,255,255,.2),rgba(255,255,255,.07));border:1px solid rgba(255,255,255,.34);box-shadow:inset 0 1px 1px rgba(255,255,255,.4);text-align:center;transition:transform .15s,background .15s}
+@media (hover:hover){.rdz-big:hover{background:linear-gradient(145deg,rgba(255,255,255,.28),rgba(255,255,255,.1))}}
+.rdz-bi,.rdz-ri{display:grid;place-items:center;flex:none;background:var(--cb);border:1px solid var(--cl);color:#fff;box-shadow:inset 0 1px 1px rgba(255,255,255,.35)}
+.rdz-bi{width:46px;height:46px;border-radius:14px}
+.rdz-ri{width:44px;height:44px;border-radius:13px}
+.rdz-bi svg,.rdz-ri svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.rdz-big b{font-size:13.5px;font-weight:600;color:rgba(255,255,255,.92);line-height:1.2}
+.rdz-big strong{font-size:24px;font-weight:800;letter-spacing:-.02em;color:#fff;line-height:1;text-shadow:0 1px 3px rgba(0,0,0,.3)}
+/* search + chips */
+.rdz-q{display:flex;align-items:center;gap:10px;height:50px;margin-top:16px;padding:0 16px;border-radius:14px;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.34);color:rgba(255,255,255,.8)}
+.rdz-q:focus-within{border-color:rgba(255,255,255,.9);box-shadow:0 0 0 3px rgba(255,255,255,.14)}
+.rdz-q svg{flex:none;width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round}
+.rdz-q input{flex:1;min-width:0;border:0;outline:0;background:none;font:500 16px/1.2 inherit;font-family:inherit;color:#fff}
+.rdz-q input::placeholder{color:rgba(255,255,255,.7);opacity:1}
+.rdz-chips{display:flex;gap:8px;margin:12px -20px 0;padding:2px 20px 4px;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.rdz-chips::-webkit-scrollbar{display:none}
+.rdz-chips button{flex:none;height:38px;padding:0 16px;border-radius:12px;border:1px solid rgba(255,255,255,.28);background:rgba(255,255,255,.1);color:#fff;font:600 13.5px/1 inherit;font-family:inherit;cursor:pointer;white-space:nowrap}
+.rdz-chips button.on{border-color:rgba(255,255,255,.9);background:linear-gradient(145deg,rgba(255,255,255,.34),rgba(255,255,255,.1));box-shadow:inset 0 1px 1px rgba(255,255,255,.5),0 0 12px rgba(255,255,255,.16)}
+@media (hover:hover){.rdz-chips button:not(.on):hover{background:rgba(255,255,255,.2);border-color:rgba(255,255,255,.5)}}
+@media (max-width:600px){.rdz-chips{margin:12px -14px 0;padding:2px 14px 4px}}
+/* grouped list */
+.rdz-h{display:flex;align-items:center;gap:10px;margin:0 2px 12px;font-size:13px;font-weight:700;color:rgba(255,255,255,.82);text-shadow:0 1px 3px rgba(0,0,0,.3)}
+.rdz-h::after{content:"";flex:1;height:1px;background:rgba(255,255,255,.2);order:3}
+.rdz-h em{order:2;font-style:normal;display:grid;place-items:center;min-width:22px;height:22px;padding:0 6px;border-radius:8px;background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.3);color:#fff;font-size:11.5px}
+.rdz-l{background:linear-gradient(145deg,rgba(255,255,255,.16),rgba(255,255,255,.05));border:1px solid rgba(255,255,255,.3);border-radius:18px;overflow:hidden;box-shadow:inset 0 1px 1px rgba(255,255,255,.35)}
+.rdz-r{display:flex;align-items:center;gap:12px;min-height:68px;padding:11px 14px;border-top:1px solid rgba(255,255,255,.16);transition:background .15s,transform .15s}
+.rdz-r:first-of-type{border-top:0}
+@media (hover:hover){.rdz-r:hover{background:rgba(255,255,255,.12)}}
+.rdz-rt{display:flex;flex-direction:column;min-width:0;flex:1}
+.rdz-rt b{font-size:15px;font-weight:600;line-height:1.25;color:#fff}
+.rdz-rt small{margin-top:2px;font-size:12.5px;line-height:1.3;color:rgba(255,255,255,.72);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.rdz-rn{flex:none;padding:7px 13px;border-radius:10px;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.34);color:#fff;font-size:13.5px;font-weight:700;letter-spacing:.01em;white-space:nowrap}
+.rdz-rn i{font-style:normal;font-size:16px;line-height:0;margin-left:2px}
+.rdz-none{margin:22px 0 4px;padding:22px;border-radius:18px;background:rgba(255,255,255,.1);border:1px dashed rgba(255,255,255,.4);text-align:center;font-size:14px;font-weight:600;color:rgba(255,255,255,.85)}
+/* safety tips */
+.rdz-tip{border-top:1px solid rgba(255,255,255,.16)}
+.rdz-tip:first-child{border-top:0}
+.rdz-tip summary{display:flex;align-items:center;gap:12px;min-height:66px;padding:10px 14px;cursor:pointer;list-style:none}
+.rdz-tip summary::-webkit-details-marker{display:none}
+.rdz-tip summary b{flex:1;font-size:15px;font-weight:600;color:#fff}
+.rdz-ch{flex:none;width:9px;height:9px;margin-right:4px;border-right:2px solid rgba(255,255,255,.8);border-bottom:2px solid rgba(255,255,255,.8);transform:rotate(45deg);transition:transform .2s}
+.rdz-tip[open] .rdz-ch{transform:rotate(-135deg)}
+.rdz-tip ul{margin:0;padding:0 18px 14px 74px;display:grid;gap:7px;font-size:13.5px;line-height:1.45;color:rgba(255,255,255,.88)}
+.rdz-tip li::marker{color:rgba(255,255,255,.85)}
+.rdz-note{margin:18px 6px 0;text-align:center;font-size:12.5px;line-height:1.45;color:rgba(255,255,255,.72)}
+@media (max-width:380px){.rdz-sos{padding:14px;gap:11px}.rdz-sb{width:54px;height:54px;font-size:14px}.rdz-sc em{display:none}.rdz-big strong{font-size:21px}.rdz-rn{padding:6px 10px;font-size:12.5px}.rdz-tip ul{padding-left:18px}}
+@media (prefers-reduced-motion:reduce){.rdz-sb i{animation:none;opacity:0}}
+/* helpline buttons: first design (round-square icon tile with the name below), now in glass */
+.rdz-g{display:grid;grid-template-columns:repeat(auto-fill,minmax(104px,1fr));gap:18px 10px;padding:0;background:none;border:0;border-radius:0;box-shadow:none;overflow:visible}
+.rdz-s:not(.rdz-tp){grid-column:1/-1}
+.rdz-s:not(.rdz-tp){margin-top:0}
+.rdz-r.rdz-t{flex-direction:column;align-items:center;justify-content:flex-start;gap:8px;min-height:0;padding:0;border:0;background:none;text-align:center}
+.rdz-t .rdz-ri{width:64px;height:64px;border-radius:20px;transition:transform .2s,box-shadow .2s}
+.rdz-t .rdz-ri svg{width:28px;height:28px;stroke-width:1.8}
+.rdz-t b{font-size:12.5px;font-weight:600;line-height:1.2;color:#fff;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;text-shadow:0 1px 3px rgba(0,0,0,.35)}
+.rdz-t:active .rdz-ri{transform:scale(.92)}
+.rdz-r.rdz-t:active{transform:none}
+@media (hover:hover){.rdz-r.rdz-t:hover{background:none}.rdz-t:hover .rdz-ri{transform:translateY(-3px);box-shadow:0 8px 18px var(--cl),inset 0 1px 1px rgba(255,255,255,.35)}}
+@media (max-width:600px){.rdz-g{grid-template-columns:repeat(4,minmax(0,1fr));gap:16px 6px}}
+@media (max-width:380px){.rdz-t .rdz-ri{width:54px;height:54px;border-radius:17px}.rdz-t .rdz-ri svg{width:25px;height:25px}.rdz-t b{font-size:11.5px}}
+/* small SOS button, bottom centre of the popup (stays visible while the list scrolls) */
+.rdz-sosw{grid-column:1/-1;position:sticky;bottom:16px;z-index:6;display:flex;justify-content:center;margin-top:12px;pointer-events:none}
+.rdz-sosb{pointer-events:auto;position:relative;display:inline-flex;align-items:center;gap:8px;height:44px;padding:0 20px 0 16px;border-radius:999px;color:#fff!important;background:linear-gradient(135deg,rgba(248,113,113,.62),rgba(220,38,38,.38));border:1px solid rgba(255,255,255,.65);box-shadow:inset 0 1px 1px rgba(255,255,255,.55),0 8px 22px rgba(0,0,0,.3);-webkit-backdrop-filter:blur(12px) saturate(150%);backdrop-filter:blur(12px) saturate(150%);font-size:15px;font-weight:800;letter-spacing:.06em}
+html.lite .rdz-sosb{-webkit-backdrop-filter:none;backdrop-filter:none;background:rgba(190,35,35,.5)}
+.rdz-sosb::after{content:"";position:absolute;inset:-1px;border-radius:999px;border:2px solid rgba(255,255,255,.6);animation:rdzPulse 2s ease-out infinite;pointer-events:none}
+.rdz-sosb b{font-weight:800;text-shadow:0 1px 3px rgba(0,0,0,.3)}
+.rdz-sosi svg{display:block;width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.rdz-sosb:active{transform:scale(.95)}
+@media (prefers-reduced-motion:reduce){.rdz-sosb::after{animation:none;opacity:0}}
+/* Safety tips icon next to the close icon (opens / closes the safety tips view) */
+#emtp[hidden]{display:none!important}
+html:root:root:root:root body .ov.bo .bp.bp.bp:has(#bh2.fe.ic) #bh2.bh2.fz.ic .btg #emtp{display:grid;place-items:center;width:36px;height:36px;padding:0;border-radius:9px;background:transparent;border:1px solid transparent;color:rgba(255,255,255,.85);box-shadow:none;cursor:pointer}
+html:root:root:root:root body .ov.bo .bp.bp.bp:has(#bh2.fe.ic) #bh2.bh2.fz.ic .btg #emtp svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+html:root:root:root:root body .ov.bo .bp.bp.bp:has(#bh2.fe.ic) #bh2.bh2.fz.ic .btg #emtp.on{background:rgba(255,255,255,.26);border-color:rgba(255,255,255,.5);color:#fff}
+@media (hover:hover){html:root:root:root:root body .ov.bo .bp.bp.bp:has(#bh2.fe.ic) #bh2.bh2.fz.ic .btg #emtp:hover{background:rgba(255,255,255,.2);color:#fff}}
 </style>
 </body>
 </html>
