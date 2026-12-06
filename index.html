@@ -5444,7 +5444,7 @@ var B5S={"Kerala Beaches":"Sun, sand and sunsets","Kerala Mountains":"Misty hill
 /* HERO category popups (Beaches ... Culture): header icon (same round icon as the Camps and Find Your Stay popups). Edit the icons here. */
 var B5I={beaches:'<path d="M3 20h18M12 20V9"/><path d="M4 9a8 8 0 0 1 16 0z"/>',mountains:'<path d="M3 20l6-11 4 7 3-4 5 8z"/>',backwater:'<path d="M4 13h16l-2 4H6z"/><path d="M12 13V5l5 6"/><path d="M3 21c2 0 2-1 4.5-1s2.5 1 4.5 1 2.5-1 4.5-1 2.5 1 4.5 1"/>',wildlife:'<circle cx="7" cy="10" r="1.8"/><circle cx="12" cy="7" r="1.8"/><circle cx="17" cy="10" r="1.8"/><path d="M12 12c-3 0-5 3-5 5 0 1.8 1.6 2.5 3 2.5s1.2-.5 2-.5.7.5 2 .5c1.4 0 3-.7 3-2.5 0-2-2-5-5-5z"/>',adventure:'<circle cx="12.5" cy="4.5" r="1.8"/><path d="M12.5 7.5l-2 5.5 3.5 3 .5 5M10.5 13L8 20M12 9.5l4 2M16.5 9v12"/>',waterfalls:'<path d="M5 3h14"/><path d="M8 3l-1.5 13M16 3l1.5 13"/><path d="M10.5 6v8M13.5 6v8"/><path d="M3.5 20.5c1-2.5 3.5-2.5 4.5 0M9 20.5c1-3 5-3 6 0M16 20.5c1-2.5 3.5-2.5 4.5 0"/>',culture:'<path d="M12 5V2.5"/><path d="M7 10a5 5 0 0 1 10 0"/><path d="M5 10h14v10.5H5z"/><path d="M10 20.5V16a2 2 0 0 1 4 0v4.5"/><path d="M3 20.5h18"/>'};
 function b5hdr(k){if(!B5I[k])return;$("bbk").innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true">'+B5I[k]+'</svg>';$("bbk").setAttribute("tabindex","-1");$("bbk").setAttribute("aria-hidden","true");$("bh2").classList.add("bic")}
-function op(k,b){btn=b;cfg=TY[k];$("bp2").classList.toggle("b5",["beaches","mountains","backwater","waterfalls","wildlife","adventure","culture"].indexOf(k)>=0);$("bp2").classList.toggle("bm",k==="beaches");fsel="";ssel=null;odsHide();$("bp2").classList.remove("trp");rtb();$("btg").classList.remove("ds");$("bh2").classList.remove("fst","ic","bic");$("bbk").removeAttribute("tabindex");$("bbk").removeAttribute("aria-hidden");BE=cfg.d||[];if(cur)sp(cur);if($("btg").classList.contains("sx"))ss(false);q="";dd="";ct="All";$("bq").value="";$("bt2").textContent=cfg.t;$("bq").placeholder="Search "+cfg.s[1]+" or districts";$("spc").querySelector(".ddh").textContent="Category";$("bh2").classList.remove("fs","fe");$("btg").classList.remove("fo");
+function op(k,b){btn=b;cfg=TY[k];$("bp2").classList.toggle("b5",["beaches","mountains","backwater","waterfalls","wildlife","adventure","culture"].indexOf(k)>=0);$("bp2").classList.toggle("bm",["beaches","mountains","backwater","waterfalls","wildlife","adventure","culture"].indexOf(k)>=0);fsel="";ssel=null;odsHide();$("bp2").classList.remove("trp");rtb();$("btg").classList.remove("ds");$("bh2").classList.remove("fst","ic","bic");$("bbk").removeAttribute("tabindex");$("bbk").removeAttribute("aria-hidden");BE=cfg.d||[];if(cur)sp(cur);if($("btg").classList.contains("sx"))ss(false);q="";dd="";ct="All";$("bq").value="";$("bt2").textContent=cfg.t;$("bq").placeholder="Search "+cfg.s[1]+" or districts";$("spc").querySelector(".ddh").textContent="Category";$("bh2").classList.remove("fs","fe");$("btg").classList.remove("fo");
 var c=$("bdl").children,j;for(j=0;j<c.length;j++)c[j].classList.toggle("on",j===0);
 $("bls").classList.remove("fo","fl","em","em1","fo6","tr4");$("bh2").classList.remove("fz");$("bp2").classList.remove("fp","fw");if(cfg.fuel){ro()}else if(cfg.tr){rt()}else if(cfg.stay){rst();loadAdmin()}else if(cfg.em){re()}else{bc();rn();b5hdr(k)}
 ov.classList.add("open");ov.setAttribute("aria-hidden","false");document.body.style.overflow="hidden";document.body.classList.add("pop-open");$("bp2").focus();$("bls").scrollTop=0;requestAnimationFrame(function(){$("bls").scrollTop=0})}
@@ -15007,5 +15007,83 @@ html.lite body #bp2.bm.b5 .dd .di,html.lowend body #bp2.bm.b5 .dd .di{transition
 @media (prefers-reduced-motion:reduce){html body #bp2.bm.b5,html body #bp2.bm.b5 *{animation:none!important;transition:none!important}}
 </style>
 
+<style id="bmModern2">
+/* CAMPS and AYURVEDA popups: same look as the Beaches popup (hero-booking style glass panel, bordered header icon, flat rounded toggle, glass dropdown).
+   Card designs are NOT changed. Sizes, layout and behaviour stay the same. */
+html body .cm-p,html body .ayw-o .rc-p{--ink:#fff!important;--mute:rgba(255,255,255,.78)!important;--line:rgba(255,255,255,.34)!important;--teal:#6fe0e3!important;--bm-glass:rgba(255,255,255,.14)}
+html body .cm-p,html body .ayw-o.rc-o .rc-p,html body .ayw-o.cm-o .rc-p{color:#fff;background-image:linear-gradient(145deg,rgba(255,255,255,.22),rgba(255,255,255,.07))!important;background-color:rgba(6,38,42,.24)!important;border:1px solid rgba(255,255,255,.38)!important;border-radius:20px;-webkit-backdrop-filter:blur(16px) saturate(150%)!important;backdrop-filter:blur(16px) saturate(150%)!important;box-shadow:0 18px 40px rgba(0,0,0,.2),inset 0 1px 1px rgba(255,255,255,.5)!important}
+html body .ayw-o .rc-p .rc-h{background:none!important;border-bottom:0!important}
+html body .ayw-o .rc-p .rc-bg{display:none!important}
+html body .cm-p .cm-h{border-bottom:0}
+/* header icon: same box as the toggle */
+html body .cm-p .cm-hi,html body .cm-p .cm-ib,html body .ayw-o .rc-p .rc-top>.rc-hi,html body .ayw-o .rc-p .rc-top>#ayBk{display:grid;place-items:center;flex:none;width:40px;height:40px;border:1px solid rgba(255,255,255,.34)!important;border-radius:12px!important;background:rgba(255,255,255,.14)!important;color:#fff!important;box-shadow:none!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+html body .cm-p .cm-ib[hidden],html body .ayw-o .rc-p .rc-top>#ayBk[hidden]{display:none}
+html body .cm-p .cm-hi svg,html body .cm-p .cm-ib svg,html body .ayw-o .rc-p .rc-top>.rc-hi svg,html body .ayw-o .rc-p .rc-top>#ayBk svg{width:20px;height:20px;color:#fff;stroke:currentColor}
+/* heading */
+html body .cm-p .cm-t h3,html body .ayw-o .rc-p .rc-ti h3{color:#fff;font-weight:700;letter-spacing:0;text-shadow:0 1px 3px rgba(0,0,0,.35)}
+html body .cm-p .cm-t p,html body .ayw-o .rc-p .rc-ti p{color:rgba(255,255,255,.78);text-shadow:0 1px 3px rgba(0,0,0,.35)}
+/* toggle */
+html body .cm-p .cm-tg,html body .ayw-o .cm-tg,html body .ayw-o .rc-p.rc-sub .cm-tg{height:auto!important;width:auto;gap:2px;padding:3px!important;border-radius:12px!important;background:rgba(255,255,255,.14)!important;border:1px solid rgba(255,255,255,.34)!important;box-shadow:none!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+html body .cm-p .cm-tg .cm-tb,html body .ayw-o .cm-tg .rc-ib,html body .ayw-o .rc-p.rc-sub .cm-tg #ayX{width:36px!important;height:36px!important;border-radius:9px!important;background:transparent!important;border:0!important;color:#fff!important;box-shadow:none!important;transition:background .15s}
+html body .cm-p .cm-tg .cm-tb svg,html body .ayw-o .cm-tg .rc-ib svg{width:18px!important;height:18px!important}
+@media (hover:hover){html body .cm-p .cm-tg .cm-tb:hover,html body .ayw-o .cm-tg .rc-ib:hover{background:rgba(255,255,255,.22)!important;color:#fff!important;box-shadow:none!important}}
+html body .cm-p .cm-tg .cm-tb.on,html body .ayw-o .cm-tg .rc-ib.on,html body .ayw-o .cm-tg.on #ayQo{background:rgba(255,255,255,.26)!important;color:#fff!important;box-shadow:none!important}
+html body .cm-p .cm-q,html body .ayw-o .ay-q{color:#fff}
+html body .cm-p .cm-q::placeholder,html body .ayw-o .ay-q::placeholder{color:rgba(255,255,255,.7)}
+/* camps filter chips */
+html body .cm-p .cm-chip{background:rgba(255,255,255,.14)!important;border:1px solid rgba(255,255,255,.34)!important;color:#fff!important;box-shadow:none!important}
+html body .cm-p .cm-chip.on{background:rgba(255,255,255,.28)!important;border-color:rgba(255,255,255,.6)!important}
+/* ayurveda dropdown */
+html body .ayw-o .ay-dd{padding:8px;border-radius:14px;background:rgba(6,38,42,.84)!important;border:1px solid rgba(255,255,255,.34)!important;-webkit-backdrop-filter:blur(18px) saturate(150%)!important;backdrop-filter:blur(18px) saturate(150%)!important;box-shadow:0 14px 34px rgba(0,0,0,.35),inset 0 1px 1px rgba(255,255,255,.3)!important}
+html body .ayw-o .ay-dd .ddh{padding:6px 10px 8px;font-size:13px;font-weight:600;letter-spacing:0;text-transform:none;color:rgba(255,255,255,.78)}
+html body .ayw-o .ay-dd .di{height:40px;margin:0 0 2px;padding:0 10px;border-radius:9px;background:transparent;box-shadow:none;color:#fff;font-size:14px;font-weight:500}
+html body .ayw-o .ay-dd .di svg{color:rgba(255,255,255,.78)}
+@media (hover:hover){html body .ayw-o .ay-dd .di:hover{background:rgba(255,255,255,.22)}}
+html body .ayw-o .ay-dd .di.on{background:rgba(255,255,255,.18);color:#fff;font-weight:600;box-shadow:none}
+html body .ayw-o .ay-dd .di.on svg{color:#fff}
+/* small screens: heading on the left, next to the icon, with a bigger gap (same as Beaches) */
+@media (max-width:600px){
+html body .cm-p .cm-h{gap:12px;padding:12px 14px}
+html body .cm-p .cm-hi,html body .cm-p .cm-ib,html body .ayw-o .rc-p .rc-top>.rc-hi,html body .ayw-o .rc-p .rc-top>#ayBk{width:34px;height:34px}
+html body .cm-p .cm-t{text-align:left;margin-left:6px}
+html body .ayw-o .rc-p .rc-top>.rc-ti{text-align:left;justify-self:start}
+html body .cm-p .cm-tg .cm-tb,html body .ayw-o .cm-tg .rc-ib{width:33px!important;height:33px!important}
+}
+/* LOW-END devices: same look, no blur, no big shadows */
+html.lite body .cm-o .cm-p,html.lowend body .cm-o .cm-p,html.lite body .ayw-o .rc-p,html.lowend body .ayw-o .rc-p{background-image:none!important;background-color:rgba(8,42,48,.78)!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;box-shadow:0 6px 20px rgba(0,0,0,.3)!important;will-change:auto!important}
+html.lite body .ayw-o .ay-dd,html.lowend body .ayw-o .ay-dd{background:#072a2f!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;box-shadow:0 6px 16px rgba(0,0,0,.35)!important}
+</style>
+
+<style id="bmModern3">
+/* BEACH-STYLE POPUPS: matching header sizes (Beaches, Mountains, Backwater, Wildlife, Adventure, Waterfalls, Culture, Ayurveda, Camps).
+   Same heading size, sub heading size, header padding and icon position in all nine. Card designs are NOT changed.
+   Edit the values below to change all nine together. */
+@media (min-width:601px){
+html body .cm-p .cm-h{padding:17px 20px 16px;gap:14px;min-height:0}
+html body .cm-p .cm-t h3{margin:0;font-size:19px;line-height:1.25}
+html body .cm-p .cm-t p{margin:2px 0 0;font-size:13px;line-height:1.3}
+html body .ayw-o .rc-p .rc-top{margin:1px 2px 0;gap:14px}
+html body .ayw-o .rc-p .rc-ti h3{margin:0;font-size:19px;line-height:1.25}
+html body .ayw-o .rc-p .rc-ti p{margin:2px 0 0;font-size:13px;line-height:1.3}
+}
+@media (max-width:600px){
+/* long titles (Kerala Mountains, Kerala Backwaters ...) stay on one line, so the header height is the same in every popup */
+html body #bp2.bm.b5 #bt2,html body #bp2.bm.b5 #bcn{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+html body #bp2.bm.b5 #bh2:not(.sx) .bti{margin-left:0}
+html body #bp2.bm.b5 #bh2{gap:10px}
+html body #bp2.bm.b5 #bt2{font-size:15px}
+html body .cm-p{height:calc(100vh - 98px);height:calc(100dvh - 98px)}
+html body .cm-p .cm-t h3{margin:0;font-size:15px;line-height:1.25}
+html body .ayw-o .rc-p .rc-top{margin:-2px -4px 0}
+html body .cm-p .cm-t p{margin:2px 0 0;font-size:12px;line-height:1.3}
+html body .ayw-o .rc-p .rc-ti h3{margin:0;font-size:15px;line-height:1.25}
+html body .ayw-o .rc-p .rc-ti p{margin:2px 0 0;font-size:12px;line-height:1.3}
+}
+@media (max-width:380px){
+html body #bp2.bm.b5 #bt2,html body .cm-p .cm-t h3,html body .ayw-o .rc-p .rc-ti h3{font-size:13.5px}
+}
+/* tablets: Ayurveda popup uses the same height and top position as the other eight */
+@media (min-width:601px) and (max-width:880px){html body .ayw-o.rc-o .rc-p{max-height:100%!important;height:100%!important}}
+</style>
 </body>
 </html>
