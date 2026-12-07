@@ -4418,6 +4418,40 @@ html body #bp2.b5 .dd.show{visibility:visible;opacity:1;pointer-events:auto}
 html body #bp2.b5 .dd .ddl,html body #bp2.b5 .dd .ddl[data-fade]{-webkit-mask-image:none!important;mask-image:none!important}
 @media (max-width:600px){html body #bp2.b5:has(.stg6) .dd.show,html body #bp2.b5 .dd.show{width:min(280px,calc(100% - 32px))}}
 </style>
+<style id="camps-perf">
+/* CAMPS POPUP PERFORMANCE (phones, tablets, weak laptops = html.lite): the open animation was a scale-up on a blurred panel, and every camp card carried 2 live blur layers.
+   That is what made the first open hang and the popup blink. Now: no live blur inside the popup, a light slide-fade open, solid-enough card labels.
+   Powerful desktops (no html.lite) keep the full glass look. */
+html.lite body .cm-o.cm-camps,html.lite body .cm-o.cm-camps *{-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+html.lite body .cm-o.cm-camps .cm-p{animation:ppIn .16s ease-out both!important;will-change:transform,opacity;backface-visibility:hidden}
+html.lite body .cm-o.cm-camps .cm-c{transition:none}
+html.lite body .cm-o.cm-camps .cm-in{background:rgba(14,19,25,.8)}
+html.lite body .cm-o.cm-camps .cm-ty{background:rgba(14,19,25,.68)}
+html.lite body .cm-o.cm-camps .cm-dv{background:rgba(4,30,36,.78)}
+html.lite body .cm-o.cm-camps .cm-b,html.lite body .cm-o.cm-camps .cm-sf{overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
+/* camp photos fade in when they are ready (no sudden pop-in / blink); the coloured icon behind them shows until then */
+.cm-camps .cm-im img{opacity:0;transition:opacity .22s ease}
+.cm-camps .cm-im img.in{opacity:1}
+@media (prefers-reduced-motion:reduce){html.lite body .cm-o.cm-camps .cm-p{animation:none!important}.cm-camps .cm-im img{transition:none}}
+</style>
+<style id="gadget-five">
+/* GADGET CARE popup: 5 buttons per line on every screen size (the last line is centred). Only the Gadget Care popup (.gcp) is affected. */
+html:root:root:root:root:root body .ov.bo .bp.bp.bp.trp.gcp:has(#bh2.ic) #bls.bl.em{display:flex;flex-wrap:wrap;justify-content:center;align-content:flex-start;gap:18px 8px;padding:0 20px 14px}
+html:root:root:root:root:root body .ov.bo .bp.bp.bp.trp.gcp:has(#bh2.ic) #bls.bl.em::before{flex:0 0 100%;margin:6px 0 2px}
+html:root:root:root:root:root body .ov.bo .bp.bp.bp.trp.gcp:has(#bh2.ic) #bls.bl.em>.emg{flex:0 0 calc((100% - 32px)/5);max-width:calc((100% - 32px)/5);min-width:0}
+html:root:root:root:root:root body .ov.bo .bp.bp.bp.trp.gcp:has(#bh2.ic) #bls.bl.em>.emg b{overflow-wrap:break-word}
+@media (max-width:600px){
+html:root:root:root:root:root body .ov.bo .bp.bp.bp.trp.gcp:has(#bh2.ic) #bls.bl.em{gap:12px 4px;padding:0 10px 14px}
+html:root:root:root:root:root body .ov.bo .bp.bp.bp.trp.gcp:has(#bh2.ic) #bls.bl.em>.emg{flex-basis:calc((100% - 16px)/5);max-width:calc((100% - 16px)/5)}
+html:root:root:root:root:root body .ov.bo .bp.bp.bp.trp.gcp:has(#bh2.ic) #bls.bl.em>.emg .emgi{width:54px;height:54px;border-radius:17px}
+html:root:root:root:root:root body .ov.bo .bp.bp.bp.trp.gcp:has(#bh2.ic) #bls.bl.em>.emg .emgi svg{width:25px;height:25px}
+html:root:root:root:root:root body .ov.bo .bp.bp.bp.trp.gcp:has(#bh2.ic) #bls.bl.em>.emg b{font-size:10.5px}
+}
+@media (max-width:380px){
+html:root:root:root:root:root body .ov.bo .bp.bp.bp.trp.gcp:has(#bh2.ic) #bls.bl.em>.emg .emgi{width:48px;height:48px;border-radius:15px}
+html:root:root:root:root:root body .ov.bo .bp.bp.bp.trp.gcp:has(#bh2.ic) #bls.bl.em>.emg .emgi svg{width:23px;height:23px}
+}
+</style>
 </head>
 <body>
 <header class="hero">
@@ -5136,6 +5170,20 @@ o:[
 {k:"Pharmacy",n:"Pharmacy",q:"pharmacy near me",c:"#db2777",ic:'<rect x="4" y="4" width="16" height="16" rx="3"/><path d="M12 8v8M8 12h8"/>',qs:'nwr["amenity"="pharmacy"]@;',r:0},
 {k:"Drinking Water",n:"Drinking Water",q:"drinking water near me",c:"#0284c7",ic:'<path d="M12 3s6 6.5 6 11a6 6 0 0 1-12 0c0-4.500 6-11 6-11z"/>',qs:'nwr["amenity"="drinking_water"]@;',r:0}
 ]},
+gadget:{t:"Gadget Care",s:["place","places"],tr:1,c:[],d:[],
+/* GADGET CARE SERVICES. Same format as Transport / Vehicle Care: n = name, q = Google Maps search, c = color, qs = OpenStreetMap search, r = radius in metres (0 = 15 km). Shown 4 per row. */
+o:[
+{k:"Mobile Repair",n:"Mobile Repair",q:"mobile phone repair shop near me",c:"#8b5cf6",ic:'<rect x="7" y="2.5" width="10" height="19" rx="2.5"/><path d="M11 18.5h2"/>',qs:'nwr["shop"="mobile_phone"]@;nwr["craft"="electronics_repair"]@;',r:0},
+{k:"Laptop & Computer",n:"Laptop & Computer",q:"laptop repair shop near me",c:"#0ea5e9",ic:'<rect x="5" y="5" width="14" height="10" rx="1.5"/><path d="M3 19h18"/>',qs:'nwr["shop"="computer"]@;',r:0},
+{k:"Electronics Repair",n:"Electronics Repair",q:"electronics repair shop near me",c:"#f97316",ic:'<path d="M14.7 6.3a4 4 0 0 0-5.4 5.1L3.5 17.2a1.8 1.8 0 0 0 2.6 2.6l5.8-5.8a4 4 0 0 0 5.1-5.4l-2.6 2.6-2.1-.5-.5-2.1z"/>',qs:'nwr["craft"="electronics_repair"]@;nwr["shop"="electronics"]@;',r:0},
+{k:"Camera & Drone",n:"Camera & Drone",q:"camera repair shop near me",c:"#ec4899",ic:'<path d="M4 8h3l1.5-2h7L17 8h3v11H4z"/><circle cx="12" cy="13.5" r="3.5"/>',qs:'nwr["shop"~"^(photo|camera)$"]@;',r:0},
+{k:"Tablet & Watch",n:"Tablet & Watch",q:"tablet smartwatch repair shop near me",c:"#14b8a6",ic:'<rect x="7" y="7" width="10" height="10" rx="3"/><path d="M9 7l.7-3.5h4.6L15 7M9 17l.7 3.5h4.6L15 17"/>',qs:'nwr["shop"="mobile_phone"]@;nwr["shop"="computer"]@;',r:0},
+{k:"Accessories",n:"Accessories",q:"mobile accessories shop near me",c:"#6366f1",ic:'<path d="M9 3v5M15 3v5M6 8h12v3a6 6 0 0 1-12 0zM12 17v4"/>',qs:'nwr["shop"="mobile_phone"]@;nwr["shop"="electronics"]@;',r:0},
+{k:"Data & Software",n:"Data & Software",q:"data recovery service near me",c:"#16a34a",ic:'<ellipse cx="12" cy="6" rx="7" ry="3"/><path d="M5 6v6c0 1.7 3.1 3 7 3s7-1.3 7-3V6M5 12v6c0 1.7 3.1 3 7 3s7-1.3 7-3v-6"/>',qs:'nwr["shop"="computer"]@;nwr["craft"="electronics_repair"]@;',r:0},
+{k:"Gadget Store",n:"Gadget Store",q:"mobile phone shop near me",c:"#ef4444",ic:'<path d="M5 8h14l-1 12H6zM9 8V6a3 3 0 0 1 6 0v2"/>',qs:'nwr["shop"~"^(mobile_phone|electronics|computer)$"]@;',r:0},
+{k:"SIM & Recharge",n:"SIM & Recharge",q:"SIM card recharge shop near me",c:"#d946ef",ic:'<path d="M8 3h6l4 4v14H8z"/><rect x="10.5" y="12" width="5" height="5" rx="1"/>',qs:'nwr["shop"~"^(mobile_phone|telecommunication)$"]@;',r:0},
+{k:"Battery & Solar",n:"Battery & Solar",q:"inverter battery solar shop near me",c:"#eab308",ic:'<rect x="2.5" y="7" width="17" height="11" rx="2"/><path d="M22 11v3M11 9.5l-2.2 3h3.4L10 15.5"/>',qs:'nwr["shop"~"^(electrical|battery)$"]@;nwr["craft"="electrician"]@;',r:0}
+]},
 emergency:{t:"Emergency Help",s:["service","services"],em:1,c:[],d:[],
 /* EMERGENCY HELPLINES: t = number to dial, l = number shown, q = Google Maps search (when there is no number). Please verify all numbers before launch. */
 h:[
@@ -5257,12 +5305,15 @@ function rm(){var GR=[["med","Medical",["Ambulance","Hospital","Pharmacy","Blood
 H=cfg.h,by={},used={},o="",j,k,x,g="all",top=["Ambulance","Police","Fire"],groups=[],items,SRI='<svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg>';
 for(j=0;j<H.length;j++)by[H[j].n]=H[j];
 function row(x){var call=!!x.t;return'<a class="rdz-r rdz-t" '+(call?'href="tel:'+esc(x.t)+'"':'target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(x.q)+'"')+' data-s="'+esc((x.n+" "+x.d+" "+x.l+" "+x.t).toLowerCase())+'" aria-label="'+(call?"Call ":"Find ")+esc(x.n)+(call&&x.l?" "+esc(x.l):"")+'" style="--c:'+x.c+';--cb:'+rg(x.c,.3)+';--cl:'+rg(x.c,.6)+'"><span class="rdz-ri">'+SV(x.ic)+'</span><b>'+esc(x.n)+'</b></a>'}
-groups=[["all","",H]];
+var ORD=["Ambulance","Police","Fire","Hospital","Road Accident","Women Helpline","Child Helpline","Pharmacy","Blood Donors","Tourist Police","Highway Police","Highway Alert","Coastal Police","Disaster Mgmt","Forest Helpline","Pink Police","Mitra Women","Health Helpline","Tourism Helpline","State Control"],OH=[];
+for(j=0;j<ORD.length;j++)if(by[ORD[j]]){OH.push(by[ORD[j]]);used[ORD[j]]=1}
+for(j=0;j<H.length;j++)if(!used[H[j].n])OH.push(H[j]);
+groups=[["all","",OH]];
 o+='<div class="rdz emfull">';
 for(j=0;j<groups.length;j++){o+='<section class="rdz-s" data-g="'+groups[j][0]+'"><div class="rdz-l rdz-g">';for(k=0;k<groups[j][2].length;k++)o+=row(groups[j][2][k]);o+='</div></section>'}
-o+='<section class="rdz-s rdz-tp" id="rdzt" hidden><div class="rdz-h"><span>Safety tips</span></div><div class="rdz-l">';
+o+='<section class="rdz-s rdz-tp" id="rdzt" hidden><div class="rdz-l">';
 for(j=0;j<cfg.tp.length;j++){x=cfg.tp[j];o+='<details class="rdz-tip" style="--c:'+x.c+';--cb:'+rg(x.c,.3)+';--cl:'+rg(x.c,.6)+'"><summary><span class="rdz-ri">'+SV(x.ic)+'</span><b>'+esc(x.n)+'</b><i class="rdz-ch" aria-hidden="true"></i></summary><ul>'+x.p.map(function(t){return"<li>"+esc(t)+"</li>"}).join("")+'</ul></details>'}
-o+='</div></section><p class="rdz-note">Numbers are for India. If someone is in danger, dial 112 first.</p><div class="rdz-sosw"><a class="rdz-sosb" href="tel:112" aria-label="Call 112 emergency"><span class="rdz-sosi">'+PHI+'</span><b>SOS</b></a></div></div>';
+o+='</div></section><div class="rdz-sosw"><a class="rdz-sosb" href="tel:112" aria-label="Call 112 emergency"><span class="rdz-sosi">'+PHI+'</span><b>SOS</b></a></div></div>';
 $("bls").innerHTML=o;$("bls").scrollTop=0;var t0=$("emtp");if(t0){t0.classList.remove("on");t0.setAttribute("aria-pressed","false")}$("bcn").textContent="24x7 helplines across Kerala"}
 function emTips(){var t=$("rdzt"),b=$("emtp"),ss,i,on;if(!t)return;on=t.hidden;t.hidden=!on;ss=$("bls").querySelectorAll(".rdz-s[data-g]");for(i=0;i<ss.length;i++)ss[i].hidden=on;b.classList.toggle("on",on);b.setAttribute("aria-pressed",on?"true":"false");$("bcn").textContent=on?"Stay safe on your trip":"24x7 helplines across Kerala";$("bls").scrollTop=0}
 var emi=0,emtm=0;
@@ -5300,7 +5351,7 @@ function go(i){if(dn||i>=EP.length||used[i])return;used[i]=1;var ac=window.Abort
 fetch(EP[i]+"?data="+encodeURIComponent(qy),ac?{signal:ac.signal}:{}).then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(d){fin(parse(d))}).catch(function(){fails++;if(fails>=EP.length)fin(null);else go(i+1)})}
 go(0);tms.push(setTimeout(function(){go(1)},3000),setTimeout(function(){go(2)},6000),setTimeout(function(){fin(null)},10000))}
 function rst(){var j,c=$("bdl").children;SB=[];STA=[];MB=null;MS=null;mq="";mapMode=false;mapFail=false;mapFallback=false;mapTried=0;sf="All";so="near";fv=0;fpb="";fr=0;fmin="";fmax="";fg="";$("btg").classList.toggle("fso",!cfg.eat);q="";dd="";$("bq").value="";$("bq").placeholder=cfg.ph||"Search our stays";$("btg").classList.add("ds");$("tbl").classList.add("on");$("tbl").setAttribute("aria-pressed","true");$("tbc").classList.remove("on");TC={};TI={};for(j=0;j<cfg.o.length;j++){TC[cfg.o[j].k]=cfg.o[j].c;TI[cfg.o[j].k]=cfg.o[j].ic}
-var STY=cfg.t==="Stay";if(STY){$("bh2").classList.add("bic");$("bbk").setAttribute("tabindex","-1");$("bbk").setAttribute("aria-hidden","true")}else $("bh2").classList.add("fz","fs","fst");$("bh2").classList.remove("fe","sx");$("btg").classList.remove("fo","sx");$("bp2").classList.add("fp","fw");$("bls").classList.remove("fo","fo6","em","em1");$("bls").classList.add("fl");
+var STY=cfg.t==="Stay"||!!cfg.lease;if(STY){$("bh2").classList.add("bic");$("bbk").setAttribute("tabindex","-1");$("bbk").setAttribute("aria-hidden","true")}else $("bh2").classList.add("fz","fs","fst");$("bh2").classList.remove("fe","sx");$("btg").classList.remove("fo","sx");$("bp2").classList.add("fp","fw");$("bls").classList.remove("fo","fo6","em","em1");$("bls").classList.add("fl");
 $("tbf").innerHTML=PINI;$("tbc").innerHTML=pin;$("tbc").setAttribute("aria-label","Choose district");$("tbc").setAttribute("aria-pressed","false");$("tbl").setAttribute("aria-label","Show our listings");$("tbs").setAttribute("aria-label","Search "+cfg.s[1]);$("bbk").innerHTML=cfg.tile||BEDI;
 if(STY)$("bt2").textContent=cfg.ti||"Find Your Stay";else $("bt2").innerHTML='<span class="fxti" style="--c:#0a7c80;--cb:rgba(10,124,128,.14)">'+(cfg.tile||BEDI)+'</span><span>'+esc(cfg.ti||"Find Your Stay")+'</span>';$("bcn").textContent=cfg.sb||"Find stays near you";
 $("bls").innerHTML='<div class="stc" id="stc"></div><div class="stm" id="stm">Finding '+cfg.s[1]+' near you...</div><div class="stl'+(cfg.eat?'':' stg6')+'" id="stl"></div>';
@@ -5419,10 +5470,10 @@ $("sdv").addEventListener("touchend",function(e){if(!e.target.closest("#sdg")||S
 document.addEventListener("keydown",function(e){if(e.key==="Escape"&&$("sdv").classList.contains("open")){e.stopPropagation();e.preventDefault();sdClose()}},true);
 $("bp2").addEventListener("click",function(e){var t=e.target;if(!(cur||$("ods").classList.contains("show")))return;if(t.closest(".dd")||t.closest(".btg")||t.closest(".sxc")||t.closest(".bk"))return;e.preventDefault();e.stopPropagation();if(cur)sp(cur);odsHide()},true);
 function lt(h,a){var n=parseInt(h.slice(1),16),r=n>>16,g=n>>8&255,b=n&255;return"rgb("+Math.round(r+(255-r)*a)+","+Math.round(g+(255-g)*a)+","+Math.round(b+(255-b)*a)+")"}
-function rt(){var o=cfg.o,h2="",k,x;fsel="";BE=[];q="";dd="";ct="All";trmsg="";$("bq").value="";if(cur)sp(cur);$("btg").classList.remove("sx");$("bh2").classList.remove("sx","fs","fe","fst");$("bh2").classList.add("fz");$("bp2").classList.remove("fp","fw");$("btg").classList.add("fo");$("tbs").classList.remove("on");$("bls").classList.remove("fl","fo","em1","fo6");$("bls").classList.add("em");$("bcn").textContent=cfg===TY.help?"Fuel, repair & roadside help":"Choose a transport service";
+function rt(){var o=cfg.o,h2="",k,x;fsel="";BE=[];q="";dd="";ct="All";trmsg="";$("bq").value="";if(cur)sp(cur);$("btg").classList.remove("sx");$("bh2").classList.remove("sx","fs","fe","fst");$("bh2").classList.add("fz");$("bp2").classList.remove("fp","fw");$("btg").classList.add("fo");$("tbs").classList.remove("on");$("bls").classList.remove("fl","fo","em1","fo6");$("bls").classList.add("em");$("bcn").textContent=cfg===TY.help?"Fuel, repair & roadside help":(cfg===TY.gadget?"Phone, laptop & gadget repair":"Choose a transport service");
 h2='';
 for(k=0;k<o.length;k++){x=o[k];h2+='<button type="button" class="emg trt" data-k="'+k+'" data-n="'+esc(x.n.toLowerCase())+'" style="--c:'+x.c+';--c2:'+lt(x.c,.38)+';--cb:'+rg(x.c,.12)+';--cl:'+rg(x.c,.35)+'"><span class="emgi">'+SV(x.ic)+'</span><b>'+esc(x.n)+'</b></button>'}
-$("bt2").textContent=cfg.t;$("bh2").classList.add("ic");$("bbk").innerHTML='<svg viewBox="0 0 24 24"><rect x="4" y="3" width="16" height="14" rx="3"/><path d="M4 11h16M7 17v3M17 17v3"/><circle cx="8" cy="14" r=".6"/><circle cx="16" cy="14" r=".6"/></svg>';$("bbk").setAttribute("style","--c:#2563eb;--cb:rgba(37,99,235,.12)");if(cfg===TY.help){$("bbk").innerHTML='<svg viewBox="0 0 24 24"><path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 0 0 5.4-5.4l-2.6 2.6-2.4-.6-.6-2.4z"/></svg>';}$("bp2").classList.add("trp");$("bp2").classList.toggle("vcp",cfg===TY.help);$("bp2").classList.toggle("hlp",cfg===TY.help||cfg===TY["rest stop"]);
+$("bt2").textContent=cfg.t;$("bh2").classList.add("ic");$("bbk").innerHTML='<svg viewBox="0 0 24 24"><rect x="4" y="3" width="16" height="14" rx="3"/><path d="M4 11h16M7 17v3M17 17v3"/><circle cx="8" cy="14" r=".6"/><circle cx="16" cy="14" r=".6"/></svg>';$("bbk").setAttribute("style","--c:#2563eb;--cb:rgba(37,99,235,.12)");if(cfg===TY.gadget){$("bbk").innerHTML='<svg viewBox="0 0 24 24"><rect x="7" y="2.5" width="10" height="19" rx="2.5"/><path d="M11 18.5h2"/></svg>';$("bbk").setAttribute("style","--c:#8b5cf6;--cb:rgba(139,92,246,.12)")}if(cfg===TY.help){$("bbk").innerHTML='<svg viewBox="0 0 24 24"><path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 0 0 5.4-5.4l-2.6 2.6-2.4-.6-.6-2.4z"/></svg>';}$("bp2").classList.add("trp");$("bp2").classList.toggle("vcp",cfg===TY.help);$("bp2").classList.toggle("gcp",cfg===TY.gadget);$("bp2").classList.toggle("hlp",cfg===TY.help||cfg===TY.gadget||cfg===TY["rest stop"]);
 $("bls").innerHTML=h2;$("bls").scrollTop=0;
 }
 function trLive(o,cb){var r=o.r||15000,qy='[out:json][timeout:20];('+o.qs.split("@").join("(around:"+r+","+UL.la+","+UL.lo+")")+');out center tags 150;',dn=0,acs=[],tms=[],used={},fails=0;
@@ -5446,7 +5497,7 @@ var B5S={"Kerala Beaches":"Sun, sand and sunsets","Kerala Mountains":"Misty hill
 /* HERO category popups (Beaches ... Culture): header icon (same round icon as the Camps and Find Your Stay popups). Edit the icons here. */
 var B5I={beaches:'<path d="M3 20h18M12 20V9"/><path d="M4 9a8 8 0 0 1 16 0z"/>',mountains:'<path d="M3 20l6-11 4 7 3-4 5 8z"/>',backwater:'<path d="M4 13h16l-2 4H6z"/><path d="M12 13V5l5 6"/><path d="M3 21c2 0 2-1 4.5-1s2.5 1 4.5 1 2.5-1 4.5-1 2.5 1 4.5 1"/>',wildlife:'<circle cx="7" cy="10" r="1.8"/><circle cx="12" cy="7" r="1.8"/><circle cx="17" cy="10" r="1.8"/><path d="M12 12c-3 0-5 3-5 5 0 1.8 1.6 2.5 3 2.5s1.2-.5 2-.5.7.5 2 .5c1.4 0 3-.7 3-2.5 0-2-2-5-5-5z"/>',adventure:'<circle cx="12.5" cy="4.5" r="1.8"/><path d="M12.5 7.5l-2 5.5 3.5 3 .5 5M10.5 13L8 20M12 9.5l4 2M16.5 9v12"/>',waterfalls:'<path d="M5 3h14"/><path d="M8 3l-1.5 13M16 3l1.5 13"/><path d="M10.5 6v8M13.5 6v8"/><path d="M3.5 20.5c1-2.5 3.5-2.5 4.5 0M9 20.5c1-3 5-3 6 0M16 20.5c1-2.5 3.5-2.5 4.5 0"/>',culture:'<path d="M12 5V2.5"/><path d="M7 10a5 5 0 0 1 10 0"/><path d="M5 10h14v10.5H5z"/><path d="M10 20.5V16a2 2 0 0 1 4 0v4.5"/><path d="M3 20.5h18"/>'};
 function b5hdr(k){if(!B5I[k])return;$("bbk").innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true">'+B5I[k]+'</svg>';$("bbk").setAttribute("tabindex","-1");$("bbk").setAttribute("aria-hidden","true");$("bh2").classList.add("bic")}
-function op(k,b){btn=b;cfg=TY[k];$("bp2").classList.toggle("b5",["beaches","mountains","backwater","waterfalls","wildlife","adventure","culture","stay"].indexOf(k)>=0);$("bp2").classList.toggle("bm",["beaches","mountains","backwater","waterfalls","wildlife","adventure","culture","stay"].indexOf(k)>=0);$("bp2").classList.toggle("sty",k==="stay");fsel="";ssel=null;odsHide();$("bp2").classList.remove("trp");rtb();if(["beaches","mountains","backwater","waterfalls","wildlife","adventure","culture"].indexOf(k)>=0)$("tbf").innerHTML=pin;$("btg").classList.remove("ds");$("bh2").classList.remove("fst","ic","bic");$("bbk").removeAttribute("tabindex");$("bbk").removeAttribute("aria-hidden");BE=cfg.d||[];if(cur)sp(cur);if($("btg").classList.contains("sx"))ss(false);q="";dd="";ct="All";$("bq").value="";$("bt2").textContent=cfg.t;$("bq").placeholder="Search "+cfg.s[1]+" or districts";$("spc").querySelector(".ddh").textContent="Category";$("bh2").classList.remove("fs","fe");$("btg").classList.remove("fo");
+function op(k,b){btn=b;cfg=TY[k];$("bp2").classList.toggle("b5",["beaches","mountains","backwater","waterfalls","wildlife","adventure","culture","stay","lease"].indexOf(k)>=0);$("bp2").classList.toggle("bm",["beaches","mountains","backwater","waterfalls","wildlife","adventure","culture","stay","lease"].indexOf(k)>=0);$("bp2").classList.toggle("sty",k==="stay"||k==="lease");fsel="";ssel=null;odsHide();$("bp2").classList.remove("trp");rtb();if(["beaches","mountains","backwater","waterfalls","wildlife","adventure","culture"].indexOf(k)>=0)$("tbf").innerHTML=pin;$("btg").classList.remove("ds");$("bh2").classList.remove("fst","ic","bic");$("bbk").removeAttribute("tabindex");$("bbk").removeAttribute("aria-hidden");BE=cfg.d||[];if(cur)sp(cur);if($("btg").classList.contains("sx"))ss(false);q="";dd="";ct="All";$("bq").value="";$("bt2").textContent=cfg.t;$("bq").placeholder="Search "+cfg.s[1]+" or districts";$("spc").querySelector(".ddh").textContent="Category";$("bh2").classList.remove("fs","fe");$("btg").classList.remove("fo");
 var c=$("bdl").children,j;for(j=0;j<c.length;j++)c[j].classList.toggle("on",j===0);
 $("bls").classList.remove("fo","fl","em","em1","fo6","tr4");$("bh2").classList.remove("fz");$("bp2").classList.remove("fp","fw");if(cfg.fuel){ro()}else if(cfg.tr){rt()}else if(cfg.stay){rst();loadAdmin()}else if(cfg.em){re()}else{bc();rn();b5hdr(k)}
 ov.classList.add("open");ov.setAttribute("aria-hidden","false");document.body.style.overflow="hidden";document.body.classList.add("pop-open");$("bp2").focus();$("bls").scrollTop=0;requestAnimationFrame(function(){$("bls").scrollTop=0})}
@@ -6190,7 +6241,7 @@ function back(){if(view<0){close();return}if(dep>1){try{history.back();return}ca
 window.addEventListener("resize",fade);
 window.addEventListener("popstate",function(){if(skip){skip=0;return}if(!box||box.hidden)return;if(view>=0){dep=1;showHome();return}dep=0;hide()});
 document.addEventListener("keydown",function(e){if(e.key==="Escape"&&box&&!box.hidden)back()});
-var hb=document.querySelectorAll(".ct"),hi;for(hi=0;hi<hb.length;hi++)(function(b){if(b.getAttribute("data-k")==="gadget")b.addEventListener("click",function(){open(b)})})(hb[hi]);
+var hb=document.querySelectorAll(".ct"),hi;for(hi=0;hi<hb.length;hi++)(function(b){/* Gadget Care now opens from the hero popup system (TY.gadget), same as Vehicle Care */})(hb[hi]);
 })();
 </script>
 <script>
@@ -7886,7 +7937,7 @@ ic.back='<path d="M15 5l-7 7 7 7"/>';
 ic.grid='<rect x="4" y="4" width="6.5" height="6.5" rx="1.5"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="1.5"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="1.5"/><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1.5"/>';
 function slug(t){return String(t).toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"")}
 var fc=-1,sq="",safeOn=false,sf,ch,sp,dvEl=null,dv=0,dvPush=0,dvLast=null,DV={i:0,p:[],k:null,x:null,c:null,nm:""},CL=[];
-function build(){if(box)return;box=document.createElement("div");box.className="cm-o";box.hidden=true;
+function build(){if(box)return;box=document.createElement("div");box.className="cm-o cm-camps";box.hidden=true;
 box.innerHTML='<div class="cm-p" role="dialog" aria-modal="true" aria-label="Camps" tabindex="-1"><div class="cm-h"><div class="cm-l"><span class="cm-hi" aria-hidden="true"><svg viewBox="0 0 24 24">'+ic.tent+'</svg></span><button type="button" class="cm-ib" id="gdBk" aria-label="Back to camps" hidden><svg viewBox="0 0 24 24">'+ic.back+'</svg></button></div><div class="cm-t"><h3 id="gdT">Camps</h3><p id="gdS"></p></div><div class="cm-r"><div class="cm-tg" id="gdTg" role="toolbar" aria-label="Camps tools"><input class="cm-q" id="gdQ" type="search" inputmode="search" enterkeyhint="search" placeholder="Search camps or places" autocomplete="off" aria-label="Search camps"><button type="button" class="cm-tb" id="gdSo" aria-label="Search camps" aria-expanded="false" title="Search"><svg viewBox="0 0 24 24">'+ic.search+'</svg></button><button type="button" class="cm-tb" id="gdCf" aria-label="Filter by camp type" aria-expanded="false" aria-haspopup="true" title="Camp type"><svg viewBox="0 0 24 24">'+ic.grid+'</svg></button><button type="button" class="cm-tb" id="gdSf" aria-label="Safety tips" aria-expanded="false" title="Safety tips"><svg viewBox="0 0 24 24">'+ic.safe+'</svg></button><button type="button" class="cm-tb" id="gdX" aria-label="Close" title="Close"><svg viewBox="0 0 24 24">'+ic.x+'</svg></button></div></div></div><div class="cm-dd" id="gdDd" role="menu" aria-label="Camp type"><div class="cm-ddh">Camp type</div><div class="cm-ddl" id="gdC"></div></div><div class="cm-bx"><div class="cm-b" id="gdB"></div><div class="cm-sf" id="gdSp" hidden></div></div></div>';
 document.body.appendChild(box);pn=box.querySelector(".cm-p");body=box.querySelector("#gdB");ttl=box.querySelector("#gdT");sub=box.querySelector("#gdS");back=box.querySelector("#gdBk");ch=box.querySelector("#gdC");sp=box.querySelector("#gdSp");
 tg=box.querySelector("#gdTg");so=box.querySelector("#gdSo");cf=box.querySelector("#gdCf");dd=box.querySelector("#gdDd");sf=box.querySelector("#gdSf");qi=box.querySelector("#gdQ");xbt=box.querySelector("#gdX");
@@ -7917,7 +7968,7 @@ function ddTog(){if(ddOn){ddHide();return}if(safeOn)safe(false);if(sOn)tog(false
 function wl(g,c){var t="Hi, I found "+g.n.replace(/^Sample Camp - /,"")+" on Yathra Serv (Camps - "+c.n+"). I would like to know about availability and rates.";return "https://wa.me/"+String(g.w).replace(/\D/g,"")+"?text="+encodeURIComponent(t)}
 function price(e){if(!e)return"";var m=/^(From\s+)?(\u20B9[\d,]+)\s*(\/.*)?$/.exec(e);if(!m)return '<b>'+esc(e)+'</b>';return (m[1]?'<small>From</small>':'')+'<b>'+esc(m[2])+'</b>'+(m[3]?'<small>'+esc(m[3])+'</small>':'')}
 function card(o){var x=o.x,c=o.c,di=CL.push(o)-1,nm=x.n.replace(/^Sample Camp - /,""),src=x.i||("img/camps/"+slug(nm)+".jpg"),ft=(x.lang||"").split(/\s*,\s*/).filter(Boolean).slice(0,3);
-return '<article class="cm-c" style="--c:'+c.c+'"><div class="cm-im"><span class="cm-ph"><svg viewBox="0 0 24 24" aria-hidden="true">'+ic[c.k]+'</svg></span><img src="'+esc(src)+'" alt="" loading="lazy" decoding="async" onerror="this.style.display=\'none\'"></div><span class="cm-ty"><svg viewBox="0 0 24 24" aria-hidden="true">'+ic[c.k]+'</svg>'+esc(c.n)+'</span><div class="cm-in"><h4>'+esc(nm)+'</h4>'+(x.d?'<p class="cm-lo"><svg viewBox="0 0 24 24" aria-hidden="true">'+ic.pin+'</svg><span>'+esc(x.d)+'</span></p>':"")+'<div class="cm-bt"><span class="cm-pr">'+price(x.exp)+'</span>'+(x.w?'<a class="cm-wa" href="'+esc(wl(x,c))+'" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp '+esc(nm)+'"><svg viewBox="0 0 24 24" aria-hidden="true">'+ic.wa+'</svg></a>':"")+'</div><button type="button" class="cm-mo" data-d="'+di+'" aria-label="More details about '+esc(nm)+'">More details<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button></div></article>'}
+return '<article class="cm-c" style="--c:'+c.c+'"><div class="cm-im"><span class="cm-ph"><svg viewBox="0 0 24 24" aria-hidden="true">'+ic[c.k]+'</svg></span><img src="'+esc(src)+'" alt="" loading="lazy" decoding="async" onload="this.classList.add(\'in\')" onerror="this.style.display=\'none\'"></div><span class="cm-ty"><svg viewBox="0 0 24 24" aria-hidden="true">'+ic[c.k]+'</svg>'+esc(c.n)+'</span><div class="cm-in"><h4>'+esc(nm)+'</h4>'+(x.d?'<p class="cm-lo"><svg viewBox="0 0 24 24" aria-hidden="true">'+ic.pin+'</svg><span>'+esc(x.d)+'</span></p>':"")+'<div class="cm-bt"><span class="cm-pr">'+price(x.exp)+'</span>'+(x.w?'<a class="cm-wa" href="'+esc(wl(x,c))+'" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp '+esc(nm)+'"><svg viewBox="0 0 24 24" aria-hidden="true">'+ic.wa+'</svg></a>':"")+'</div><button type="button" class="cm-mo" data-d="'+di+'" aria-label="More details about '+esc(nm)+'">More details<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button></div></article>'}
 function subTxt(){var q=(sq||"").trim();return safeOn?"Camping Safety Tips":(q?"Search results":(fc>=0?CATS[fc].n:"Find camps in Kerala"))}
 function render(top){var q=(sq||"").trim().toLowerCase(),a=[],n=0;CL=[];
 CATS.forEach(function(c,i){if(fc>=0&&fc!==i)return;c.guides.forEach(function(x){var hay=(x.n+" "+(x.d||"")+" "+(x.lang||"")+" "+c.n).toLowerCase();if(q&&hay.indexOf(q)<0)return;n++;a.push(card({x:x,c:c}))})});
@@ -8018,6 +8069,8 @@ window.addEventListener("popstate",function(e){if(skip){skip=0;return}if(!box||b
 document.addEventListener("keydown",function(e){if(dv&&(e.key==="ArrowLeft"||e.key==="ArrowRight")){e.preventDefault();dvShow(DV.i+(e.key==="ArrowLeft"?-1:1));return}if(e.key!=="Escape"||!box||box.hidden)return;if(dv){dvClose();return}if(ddOn){ddHide();return}if(safeOn){safe(false);return}if(sOn){tog(false);return}if(cur)goBack();else close()});
 R.addEventListener("click",function(e){var b=e.target.closest(".tlb");if(!b)return;var l=b.querySelector(".tll");if(l&&l.textContent.trim()==="Camps")open(b)});
 Array.prototype.forEach.call(document.querySelectorAll('.ct[data-k="camps"]'),function(b){b.addEventListener("click",function(){open(b)})});
+/* PERFORMANCE: build the (hidden) Camps popup while the browser is idle, so the first tap does not have to build it. */
+window.addEventListener("load",function(){var go=function(){try{build()}catch(e){}};if(window.requestIdleCallback)requestIdleCallback(go,{timeout:5000});else setTimeout(go,3000)});
 })();
 </script>
 <script>
@@ -15479,12 +15532,12 @@ html body #bp2.sty .stm{color:#fff;font-size:13.5px;font-weight:600;padding:2px 
 /* EMERGENCY popup (v3): same glass design as the Beaches, Mountains, Backwater, Waterfalls, Wildlife, Adventure, Culture, Stay, Ayurveda and Camps popups.
    Dark-tinted frosted glass panel, white text, thin white borders, bordered square header icon, flat rounded toggle with the close button.
    No solid colours: every card, chip and button is translucent glass; the helpline colours only tint the icon tiles. Wider and taller than before. */
-@media (min-width:601px){html:root:root:root:root body .ov.bo .bp.bp.bp:has(#bh2.fe.ic){width:min(1100px,100%);max-width:1100px;height:min(560px,100%);max-height:100%}}
+@media (min-width:601px){html:root:root:root:root body .ov.bo .bp.bp.bp:has(#bh2.fe.ic){width:min(720px,100%);max-width:720px;height:auto;max-height:100%;align-self:flex-end}}
 html:root:root:root:root body .ov.bo .bp.bp.bp:has(#bh2.fe.ic){--ink:#fff;--mute:rgba(255,255,255,.78);--line:rgba(255,255,255,.34);--card:rgba(255,255,255,.14);color:#fff;background-image:linear-gradient(145deg,rgba(255,255,255,.22),rgba(255,255,255,.07));background-color:rgba(6,38,42,.24);border:1px solid rgba(255,255,255,.38);border-radius:20px;-webkit-backdrop-filter:blur(16px) saturate(150%);backdrop-filter:blur(16px) saturate(150%);box-shadow:0 18px 40px rgba(0,0,0,.2),inset 0 1px 1px rgba(255,255,255,.5)}
 html.lite body .ov.bo .bp.bp.bp:has(#bh2.fe.ic),html.lowend body .ov.bo .bp.bp.bp:has(#bh2.fe.ic){background-image:none!important;background-color:rgba(8,42,48,.78)!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;box-shadow:0 6px 20px rgba(0,0,0,.3)!important}
-@media (max-width:600px){html:root:root:root:root body .ov.bo .bp.bp.bp:has(#bh2.fe.ic){border-radius:20px 20px 0 0;height:62vh;height:62dvh;max-height:62dvh}}
+@media (max-width:600px){html:root:root:root:root body .ov.bo .bp.bp.bp:has(#bh2.fe.ic){border-radius:18px;height:auto;max-height:calc(100vh - 96px);max-height:calc(100dvh - 96px)}}
 /* header */
-html:root:root:root:root body .ov.bo .bp.bp.bp:has(#bh2.fe.ic) #bh2.bh2.bh2.fz.fs.fe.ic{padding:16px;column-gap:14px;align-items:center;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);grid-template-areas:"bk ti tg";background:none;border:0}
+html:root:root:root:root body .ov.bo .bp.bp.bp:has(#bh2.fe.ic) #bh2.bh2.bh2.fz.fs.fe.ic{padding:16px 20px;column-gap:14px;align-items:center;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);grid-template-areas:"bk ti tg";background:none;border:0}
 html:root:root:root:root body .ov.bo .bp.bp.bp:has(#bh2.fe.ic) #bh2.bh2.fz.ic .bk{justify-self:start;align-self:center;width:40px;height:40px;border-radius:12px;pointer-events:none;color:#fff;border:1px solid rgba(255,255,255,.34);background:rgba(255,255,255,.14);box-shadow:none;-webkit-backdrop-filter:none;backdrop-filter:none}
 html:root:root:root:root body .ov.bo .bp.bp.bp:has(#bh2.fe.ic) #bh2.bh2.fz.ic .bk svg{width:20px;height:20px;stroke-width:2}
 html:root:root:root:root body .ov.bo .bp.bp.bp:has(#bh2.fe.ic) #bh2.bh2.fz.ic .bti{width:auto;justify-self:center;align-self:center;text-align:center;min-width:0;margin:0}
@@ -15493,11 +15546,13 @@ html:root:root:root:root body .ov.bo .bp.bp.bp:has(#bh2.fe.ic) #bh2.bh2.fz.ic .b
 html:root:root:root:root body .ov.bo .bp.bp.bp:has(#bh2.fe.ic) #bh2.bh2.fz.ic .btg{justify-self:end;align-self:center;height:auto;padding:3px;gap:2px;border-radius:12px;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.34);box-shadow:none;-webkit-backdrop-filter:none;backdrop-filter:none}
 html:root:root:root:root body .ov.bo .bp.bp.bp:has(#bh2.fe.ic) #bh2.bh2.fz.ic .btg .tb.cl2{width:36px;height:36px;border-radius:9px;background:rgba(255,255,255,.26);border:1px solid rgba(255,255,255,.34);box-shadow:none;color:#fff}
 html:root:root:root:root body .ov.bo .bp.bp.bp:has(#bh2.fe.ic) #bh2.bh2.fz.ic .btg .tb.cl2 svg{width:18px;height:18px;stroke-width:2.2}
-@media (max-width:600px){html:root:root:root:root body .ov.bo .bp.bp.bp:has(#bh2.fe.ic) #bh2.bh2.bh2.fz.fs.fe.ic{padding:16px;grid-template-columns:auto minmax(0,1fr) auto}html:root:root:root:root body .ov.bo .bp.bp.bp:has(#bh2.fe.ic) #bh2.bh2.fz.ic .bti,html:root:root:root:root body .ov.bo .bp.bp.bp:has(#bh2.fe.ic) #bh2.bh2.fz.ic .bti h3,html:root:root:root:root body .ov.bo .bp.bp.bp:has(#bh2.fe.ic) #bh2.bh2.fz.ic .bti p{justify-self:start;justify-content:flex-start;text-align:left}html:root:root:root:root body .ov.bo .bp.bp.bp:has(#bh2.fe.ic) #bh2.bh2.fz.ic .bti{width:100%}html:root:root:root:root body .ov.bo .bp.bp.bp:has(#bh2.fe.ic) #bh2.bh2.fz.ic .bti h3{font-size:16px}html:root:root:root:root body .ov.bo .bp.bp.bp:has(#bh2.fe.ic) #bh2.bh2.fz.ic .bti p{font-size:12px}}
-html body .bp:has(#bh2.fe) .bl.em{display:block;padding:0 16px}
-@media (max-width:600px){html body .bp:has(#bh2.fe) .bl.em{padding:0 16px}}
+@media (max-width:600px){html:root:root:root:root body .ov.bo .bp.bp.bp:has(#bh2.fe.ic) #bh2.bh2.bh2.fz.fs.fe.ic{padding:12px 14px;grid-template-columns:auto minmax(0,1fr) auto}html:root:root:root:root body .ov.bo .bp.bp.bp:has(#bh2.fe.ic) #bh2.bh2.fz.ic .bti,html:root:root:root:root body .ov.bo .bp.bp.bp:has(#bh2.fe.ic) #bh2.bh2.fz.ic .bti h3,html:root:root:root:root body .ov.bo .bp.bp.bp:has(#bh2.fe.ic) #bh2.bh2.fz.ic .bti p{justify-self:start;justify-content:flex-start;text-align:left}html:root:root:root:root body .ov.bo .bp.bp.bp:has(#bh2.fe.ic) #bh2.bh2.fz.ic .bti{width:100%}html:root:root:root:root body .ov.bo .bp.bp.bp:has(#bh2.fe.ic) #bh2.bh2.fz.ic .bti h3{font-size:16px}html:root:root:root:root body .ov.bo .bp.bp.bp:has(#bh2.fe.ic) #bh2.bh2.fz.ic .bti p{font-size:12px}}
+html body .bp:has(#bh2.fe) .bl.em{display:block;padding:0 20px}
+@media (max-width:600px){html body .bp:has(#bh2.fe) .bl.em{padding:0 14px}}
 /* content */
-.rdz{display:grid;grid-template-columns:minmax(0,1fr);column-gap:20px;align-items:start;max-width:1060px;margin:0 auto;padding-bottom:16px;color:#fff}
+.rdz{display:grid;grid-template-columns:minmax(0,1fr);column-gap:20px;align-items:start;max-width:1060px;margin:0 auto;padding-top:0;padding-bottom:0;color:#fff}
+.rdz::before{content:"";grid-column:1/-1;height:1px;margin:6px 0 18px;background:linear-gradient(90deg,transparent,rgba(255,255,255,.3) 20%,rgba(255,255,255,.3) 80%,transparent)}
+@media (max-width:600px){.rdz::before{margin-bottom:14px}}
 @media (min-width:860px){.rdz{grid-template-columns:repeat(2,minmax(0,1fr))}.rdz>.rdz-sos,.rdz>.rdz-top,.rdz>.rdz-q,.rdz>.rdz-chips,.rdz>.rdz-none,.rdz>.rdz-tp,.rdz>.rdz-note{grid-column:1/-1}.rdz-tp .rdz-l{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}.rdz-tp .rdz-tip:nth-child(2){border-top:0}}
 .rdz [hidden]{display:none!important}
 .rdz a{color:inherit;text-decoration:none;-webkit-tap-highlight-color:transparent}
@@ -15563,11 +15618,11 @@ html body .bp:has(#bh2.fe) .bl.em{display:block;padding:0 16px}
 .rdz-tip[open] .rdz-ch{transform:rotate(-135deg)}
 .rdz-tip ul{margin:0;padding:0 18px 14px 74px;display:grid;gap:7px;font-size:13.5px;line-height:1.45;color:rgba(255,255,255,.88)}
 .rdz-tip li::marker{color:rgba(255,255,255,.85)}
-.rdz-note{margin:18px 6px 0;text-align:center;font-size:12.5px;line-height:1.45;color:rgba(255,255,255,.72)}
+.rdz-note{margin:14px 6px 0;padding-bottom:2px;text-align:center;font-size:11px;line-height:1.45;color:rgba(255,255,255,.72)}
 @media (max-width:380px){.rdz-sos{padding:14px;gap:11px}.rdz-sb{width:54px;height:54px;font-size:14px}.rdz-sc em{display:none}.rdz-big strong{font-size:21px}.rdz-rn{padding:6px 10px;font-size:12.5px}.rdz-tip ul{padding-left:18px}}
 @media (prefers-reduced-motion:reduce){.rdz-sb i{animation:none;opacity:0}}
 /* helpline buttons: first design (round-square icon tile with the name below), now in glass */
-.rdz-g{display:grid;grid-template-columns:repeat(auto-fill,minmax(104px,1fr));gap:18px 10px;padding:0;background:none;border:0;border-radius:0;box-shadow:none;overflow:visible}
+.rdz-g{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:18px 8px;padding:0;background:none;border:0;border-radius:0;box-shadow:none;overflow:visible}
 .rdz-s:not(.rdz-tp){grid-column:1/-1}
 .rdz-s:not(.rdz-tp){margin-top:0}
 .rdz-r.rdz-t{flex-direction:column;align-items:center;justify-content:flex-start;gap:8px;min-height:0;padding:0;border:0;background:none;text-align:center}
@@ -15577,13 +15632,15 @@ html body .bp:has(#bh2.fe) .bl.em{display:block;padding:0 16px}
 .rdz-t:active .rdz-ri{transform:scale(.92)}
 .rdz-r.rdz-t:active{transform:none}
 @media (hover:hover){.rdz-r.rdz-t:hover{background:none}.rdz-t:hover .rdz-ri{transform:translateY(-3px);box-shadow:0 8px 18px var(--cl),inset 0 1px 1px rgba(255,255,255,.35)}}
-@media (max-width:600px){.rdz-g{grid-template-columns:repeat(4,minmax(0,1fr));gap:16px 6px}}
+@media (max-width:600px){.rdz-g{grid-template-columns:repeat(4,minmax(0,1fr));gap:12px 6px}}
+@media (min-width:601px) and (max-width:760px){.rdz-t .rdz-ri{width:54px;height:54px;border-radius:17px}.rdz-t .rdz-ri svg{width:25px;height:25px}.rdz-t b{font-size:11.5px}}
 @media (max-width:380px){.rdz-t .rdz-ri{width:54px;height:54px;border-radius:17px}.rdz-t .rdz-ri svg{width:25px;height:25px}.rdz-t b{font-size:11.5px}}
 /* small SOS button, bottom centre of the popup (stays visible while the list scrolls) */
-.rdz-sosw{grid-column:1/-1;position:sticky;bottom:16px;z-index:6;display:flex;justify-content:center;margin-top:12px;pointer-events:none}
-.rdz-sosb{pointer-events:auto;position:relative;display:inline-flex;align-items:center;gap:8px;height:44px;padding:0 20px 0 16px;border-radius:999px;color:#fff!important;background:linear-gradient(135deg,rgba(248,113,113,.62),rgba(220,38,38,.38));border:1px solid rgba(255,255,255,.65);box-shadow:inset 0 1px 1px rgba(255,255,255,.55),0 8px 22px rgba(0,0,0,.3);-webkit-backdrop-filter:blur(12px) saturate(150%);backdrop-filter:blur(12px) saturate(150%);font-size:15px;font-weight:800;letter-spacing:.06em}
+.rdz-sosw{grid-column:1/-1;position:sticky;bottom:0;z-index:6;display:flex;flex-direction:column;align-items:center;margin-top:0;padding-top:12px;padding-bottom:14px;pointer-events:none}
+.rdz-sosb{pointer-events:auto;position:relative;display:inline-flex;align-items:center;gap:8px;height:44px;padding:0 22px 0 18px;border-radius:999px;color:#fff!important;background:linear-gradient(135deg,rgba(248,113,113,.62),rgba(220,38,38,.38));border:1px solid rgba(255,255,255,.65);box-shadow:inset 0 1px 1px rgba(255,255,255,.55),0 6px 18px rgba(0,0,0,.3);-webkit-backdrop-filter:blur(12px) saturate(150%);backdrop-filter:blur(12px) saturate(150%);font-size:15px;font-weight:800;letter-spacing:.06em}
 html.lite .rdz-sosb{-webkit-backdrop-filter:none;backdrop-filter:none;background:rgba(190,35,35,.5)}
-.rdz-sosb::after{content:"";position:absolute;inset:-1px;border-radius:999px;border:2px solid rgba(255,255,255,.6);animation:rdzPulse 2s ease-out infinite;pointer-events:none}
+.rdz-sosb::after{content:"";position:absolute;inset:-1px;border-radius:999px;animation:rdzRing 2s ease-out infinite;pointer-events:none}
+@keyframes rdzRing{0%{box-shadow:0 0 0 0 rgba(255,255,255,.55)}100%{box-shadow:0 0 0 12px rgba(255,255,255,0)}}
 .rdz-sosb b{font-weight:800;text-shadow:0 1px 3px rgba(0,0,0,.3)}
 .rdz-sosi svg{display:block;width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
 .rdz-sosb:active{transform:scale(.95)}
@@ -15594,6 +15651,41 @@ html:root:root:root:root body .ov.bo .bp.bp.bp:has(#bh2.fe.ic) #bh2.bh2.fz.ic .b
 html:root:root:root:root body .ov.bo .bp.bp.bp:has(#bh2.fe.ic) #bh2.bh2.fz.ic .btg #emtp svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 html:root:root:root:root body .ov.bo .bp.bp.bp:has(#bh2.fe.ic) #bh2.bh2.fz.ic .btg #emtp.on{background:rgba(255,255,255,.26);border-color:rgba(255,255,255,.5);color:#fff}
 @media (hover:hover){html:root:root:root:root body .ov.bo .bp.bp.bp:has(#bh2.fe.ic) #bh2.bh2.fz.ic .btg #emtp:hover{background:rgba(255,255,255,.2);color:#fff}}
+/* buttons: plain white glass, same for every button */
+.rdz-bi,.rdz-ri{background:linear-gradient(145deg,rgba(255,255,255,.26),rgba(255,255,255,.08));border:1px solid rgba(255,255,255,.42);color:#fff;box-shadow:inset 0 1px 1px rgba(255,255,255,.45)}
+@media (hover:hover){.rdz-t:hover .rdz-ri{background:linear-gradient(145deg,rgba(255,255,255,.34),rgba(255,255,255,.12));border-color:rgba(255,255,255,.7);box-shadow:0 8px 18px rgba(0,0,0,.22),inset 0 1px 1px rgba(255,255,255,.5)}}
 </style>
-</body>
+<style id="transportRedesign">
+/* TRANSPORT popup (home menu of Transport, Vehicle Care and Rest Stop): same glass design as the Emergency popup.
+   Dark-tinted frosted glass panel, bordered square header icon, thin divider line, white-glass icon buttons (7 per row on large screens, 4 on phones).
+   Only the menu page is restyled (it needs #bh2.ic); the service list page that opens after tapping a button keeps its current look. */
+@media (min-width:601px){html:root:root:root:root:root body .ov.bo .bp.bp.bp.trp:has(#bh2.ic){width:min(720px,100%);max-width:720px;height:auto;max-height:100%;align-self:flex-end}}
+@media (max-width:600px){html:root:root:root:root:root body .ov.bo .bp.bp.bp.trp:has(#bh2.ic){height:auto;max-height:calc(100vh - 96px);max-height:calc(100dvh - 96px);border-radius:18px}}
+html:root:root:root:root:root body .ov.bo .bp.bp.bp.trp:has(#bh2.ic){--ink:#fff;--mute:rgba(255,255,255,.78);--line:rgba(255,255,255,.34);--card:rgba(255,255,255,.14);color:#fff;background-image:linear-gradient(145deg,rgba(255,255,255,.22),rgba(255,255,255,.07));background-color:rgba(6,38,42,.24);border:1px solid rgba(255,255,255,.38);border-radius:20px;-webkit-backdrop-filter:blur(16px) saturate(150%);backdrop-filter:blur(16px) saturate(150%);box-shadow:0 18px 40px rgba(0,0,0,.2),inset 0 1px 1px rgba(255,255,255,.5)}
+@media (max-width:600px){html:root:root:root:root:root body .ov.bo .bp.bp.bp.trp:has(#bh2.ic){border-radius:18px}}
+html.lite body .ov.bo .bp.bp.bp.trp:has(#bh2.ic),html.lowend body .ov.bo .bp.bp.bp.trp:has(#bh2.ic){background-image:none!important;background-color:rgba(8,42,48,.78)!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;box-shadow:0 6px 20px rgba(0,0,0,.3)!important}
+/* header */
+html:root:root:root:root:root body .ov.bo .bp.bp.bp.trp:has(#bh2.ic) #bh2.bh2.bh2.fz.ic{padding:16px 20px;column-gap:14px;align-items:center;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);grid-template-areas:"bk ti tg";background:none!important;border:0}
+html:root:root:root:root:root body .ov.bo .bp.bp.bp.trp:has(#bh2.ic) #bh2.bh2.fz.ic .bk{box-sizing:border-box;justify-self:start;align-self:center;width:40px;height:40px;border-radius:12px;pointer-events:none;color:#fff;border:1px solid rgba(255,255,255,.34);background:rgba(255,255,255,.14);box-shadow:none;-webkit-backdrop-filter:none;backdrop-filter:none}
+html:root:root:root:root:root body .ov.bo .bp.bp.bp.trp:has(#bh2.ic) #bh2.bh2.fz.ic .bk svg{width:20px;height:20px;stroke-width:2}
+html:root:root:root:root:root body .ov.bo .bp.bp.bp.trp:has(#bh2.ic) #bh2.bh2.fz.ic .bti{width:auto;justify-self:center;align-self:center;text-align:center;min-width:0;margin:0}
+html:root:root:root:root:root body .ov.bo .bp.bp.bp.trp:has(#bh2.ic) #bh2.bh2.fz.ic .bti h3{justify-content:center;text-align:center;margin:0;font-size:19px;font-weight:700;line-height:1.25;letter-spacing:0;color:#fff;text-shadow:0 1px 3px rgba(0,0,0,.35)}
+html:root:root:root:root:root body .ov.bo .bp.bp.bp.trp:has(#bh2.ic) #bh2.bh2.fz.ic .bti p{margin:2px 0 0;font-size:13px;font-weight:500;color:rgba(255,255,255,.78);opacity:1;text-align:center;text-shadow:0 1px 3px rgba(0,0,0,.35)}
+html:root:root:root:root:root body .ov.bo .bp.bp.bp.trp:has(#bh2.ic) #bh2.bh2.fz.ic .btg{box-sizing:border-box;justify-self:end;align-self:center;height:auto;padding:3px;gap:2px;border-radius:12px;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.34);box-shadow:none;-webkit-backdrop-filter:none;backdrop-filter:none}
+html:root:root:root:root:root body .ov.bo .bp.bp.bp.trp:has(#bh2.ic) #bh2.bh2.fz.ic .btg .tb.cl2{width:36px;height:36px;border-radius:9px;background:rgba(255,255,255,.26);border:1px solid rgba(255,255,255,.34);box-shadow:none;color:#fff}
+html:root:root:root:root:root body .ov.bo .bp.bp.bp.trp:has(#bh2.ic) #bh2.bh2.fz.ic .btg .tb.cl2 svg{width:18px;height:18px;stroke-width:2.2}
+@media (max-width:600px){html:root:root:root:root:root body .ov.bo .bp.bp.bp.trp:has(#bh2.ic) #bh2.bh2.bh2.fz.ic{padding:12px 14px;grid-template-columns:auto minmax(0,1fr) auto}html:root:root:root:root:root body .ov.bo .bp.bp.bp.trp:has(#bh2.ic) #bh2.bh2.fz.ic .bti,html:root:root:root:root:root body .ov.bo .bp.bp.bp.trp:has(#bh2.ic) #bh2.bh2.fz.ic .bti h3,html:root:root:root:root:root body .ov.bo .bp.bp.bp.trp:has(#bh2.ic) #bh2.bh2.fz.ic .bti p{justify-self:start;justify-content:flex-start;text-align:left}html:root:root:root:root:root body .ov.bo .bp.bp.bp.trp:has(#bh2.ic) #bh2.bh2.fz.ic .bti{width:100%}html:root:root:root:root:root body .ov.bo .bp.bp.bp.trp:has(#bh2.ic) #bh2.bh2.fz.ic .bti h3{font-size:16px}html:root:root:root:root:root body .ov.bo .bp.bp.bp.trp:has(#bh2.ic) #bh2.bh2.fz.ic .bti p{font-size:12px}}
+/* buttons grid */
+html:root:root:root:root:root body .ov.bo .bp.bp.bp.trp:has(#bh2.ic) #bls.bl.em{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:18px 8px;align-content:start;padding:0 20px 14px}
+html:root:root:root:root:root body .ov.bo .bp.bp.bp.trp:has(#bh2.ic) #bls.bl.em::before{content:"";grid-column:1/-1;height:1px;margin:6px 0 2px;background:linear-gradient(90deg,transparent,rgba(255,255,255,.3) 20%,rgba(255,255,255,.3) 80%,transparent)}
+html:root:root:root:root:root body .ov.bo .bp.bp.bp.trp:has(#bh2.ic) #bls.bl.em>.emg{display:flex;flex-direction:column;align-items:center;justify-content:flex-start;gap:8px;flex:none;width:auto;max-width:none;min-width:0;padding:0;background:none;border:0;box-shadow:none;color:#fff;text-align:center;cursor:pointer;-webkit-tap-highlight-color:transparent}
+html:root:root:root:root:root body .ov.bo .bp.bp.bp.trp:has(#bh2.ic) #bls.bl.em>.emg .emgi{display:grid;place-items:center;width:64px;height:64px;border-radius:20px;background:linear-gradient(145deg,rgba(255,255,255,.26),rgba(255,255,255,.08));border:1px solid rgba(255,255,255,.42);color:#fff;box-shadow:inset 0 1px 1px rgba(255,255,255,.45);transition:transform .2s,box-shadow .2s}
+html:root:root:root:root:root body .ov.bo .bp.bp.bp.trp:has(#bh2.ic) #bls.bl.em>.emg .emgi svg{width:28px;height:28px;stroke-width:1.8}
+html:root:root:root:root:root body .ov.bo .bp.bp.bp.trp:has(#bh2.ic) #bls.bl.em>.emg b{font-size:12.5px;font-weight:600;line-height:1.2;color:#fff;max-width:100%;overflow-wrap:anywhere;text-shadow:0 1px 3px rgba(0,0,0,.35)}
+html:root:root:root:root:root body .ov.bo .bp.bp.bp.trp:has(#bh2.ic) #bls.bl.em>.emg:active .emgi{transform:scale(.92)}
+@media (hover:hover){html:root:root:root:root:root body .ov.bo .bp.bp.bp.trp:has(#bh2.ic) #bls.bl.em>.emg:hover .emgi{transform:translateY(-3px);background:linear-gradient(145deg,rgba(255,255,255,.34),rgba(255,255,255,.12));border-color:rgba(255,255,255,.7);box-shadow:0 8px 18px rgba(0,0,0,.22),inset 0 1px 1px rgba(255,255,255,.5)}}
+@media (min-width:601px) and (max-width:760px){html:root:root:root:root:root body .ov.bo .bp.bp.bp.trp:has(#bh2.ic) #bls.bl.em>.emg .emgi{width:54px;height:54px;border-radius:17px}html:root:root:root:root:root body .ov.bo .bp.bp.bp.trp:has(#bh2.ic) #bls.bl.em>.emg .emgi svg{width:25px;height:25px}html:root:root:root:root:root body .ov.bo .bp.bp.bp.trp:has(#bh2.ic) #bls.bl.em>.emg b{font-size:11.5px}}
+@media (max-width:600px){html:root:root:root:root:root body .ov.bo .bp.bp.bp.trp:has(#bh2.ic) #bls.bl.em{grid-template-columns:repeat(4,minmax(0,1fr));gap:12px 6px;padding:0 14px 14px}html:root:root:root:root:root body .ov.bo .bp.bp.bp.trp:has(#bh2.ic) #bls.bl.em::before{margin:4px 0 2px}}
+@media (max-width:380px){html:root:root:root:root:root body .ov.bo .bp.bp.bp.trp:has(#bh2.ic) #bls.bl.em>.emg .emgi{width:54px;height:54px;border-radius:17px}html:root:root:root:root:root body .ov.bo .bp.bp.bp.trp:has(#bh2.ic) #bls.bl.em>.emg .emgi svg{width:25px;height:25px}html:root:root:root:root:root body .ov.bo .bp.bp.bp.trp:has(#bh2.ic) #bls.bl.em>.emg b{font-size:11.5px}}
+</style></body>
 </html>
